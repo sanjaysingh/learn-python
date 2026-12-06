@@ -9,6 +9,7 @@ import {
   Compass,
   Download,
   Globe,
+  Laptop,
   Layers,
   RotateCcw,
   Sparkles,
@@ -145,6 +146,13 @@ export function DashboardPage() {
                 >
                   <Code2 className="w-4 h-4" />
                   <span>Open Sandbox Playground</span>
+                </Link>
+                <Link
+                  to="/setup"
+                  className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <Laptop className="w-4 h-4" />
+                  <span>Local Setup Guide</span>
                 </Link>
               </div>
             </div>

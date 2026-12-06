@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   Code2,
+  Laptop,
   Loader2,
   Moon,
   Sun,
@@ -30,6 +31,7 @@ export function Navbar() {
 
   const isCurriculum = location.pathname === '/' || location.pathname.startsWith('/learn');
   const isPlayground = location.pathname.startsWith('/playground');
+  const isSetup = location.pathname.startsWith('/setup');
 
   return (
     <header className="h-14 shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur px-4 flex items-center justify-between gap-3 z-20">
@@ -66,6 +68,18 @@ export function Navbar() {
           >
             <Code2 className="w-4 h-4" />
             <span>Playground</span>
+          </Link>
+          <Link
+            to="/setup"
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
+              isSetup
+                ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/70'
+            }`}
+          >
+            <Laptop className="w-4 h-4" />
+            <span className="hidden sm:inline">Local Setup</span>
+            <span className="sm:hidden">Setup</span>
           </Link>
         </nav>
       </div>

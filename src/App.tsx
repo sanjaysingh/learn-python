@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { DashboardPage } from './pages/DashboardPage';
 import { LearnPage } from './pages/LearnPage';
 import { PlaygroundPage } from './pages/PlaygroundPage';
+import { SetupPage } from './pages/SetupPage';
 import { pythonEngine } from './runtime/pythonEngine';
 import { useAppStore } from './store/useAppStore';
 
@@ -34,6 +35,7 @@ export function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/learn/:lessonId" element={<LearnPage />} />
           <Route path="/playground" element={<PlaygroundPage />} />
+          <Route path="/setup" element={<SetupPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
