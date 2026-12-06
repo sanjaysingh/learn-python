@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import {
+  getAdjacentLessons,
+  getLessonById,
+  getLessonsByTrack,
+  LESSONS,
+  TRACKS,
+} from '../data/curriculum';
+import { PLAYGROUND_TEMPLATES } from '../data/curriculum/templates';
+
+describe('Curriculum Integrity', () => {
+  it('defines 4 distinct tracks with dedicated Web and Data tracks', () => {
+    expect(TRACKS).toHaveLength(4);
+    expect(TRACKS.map((t) => t.id)).toEqual(['foundations', 'applied', 'web', 'data']);
+  });
+
+  it('has 18 uniquely numbered lessons covering all 4 tracks', () => {
+    expect(LESSONS).toHaveLength(18);
+    const ids = new Set(LESSONS.map((l) => l.id));
+    expect(ids.size).toBe(18);
+
+    LESSONS.forEach((lesson, idx) => {
+      expect(lesson.number).toBe(idx + 1);
+      expect(lesson.sections.length).toBeGreaterThan(0);
+      expect(lesson.challenge.starterCode.trim().length).toBeGreaterThan(10);
+      expect(lesson.challenge.solutionCode.trim().length).toBeGreaterThan(10);
+      expect(lesson.challenge.hints).toHaveLength(3);
+      expect(lesson.challenge.tests.length).toBeGreaterThanOrEqual(2);
+    });
+
+    expect(getLessonsByTrack('foundations')).toHaveLength(7);
+    expect(getLessonsByTrack('applied')).toHaveLength(5);
+    expect(getLessonsByTrack('web')).toHaveLength(3);
+    expect(getLessonsByTrack('data')).toHaveLength(3);
+  });
+
+  it('enforces zero-leak progression in Track 1 Foundations', () => {
+    const foundations = getLessonsByTrack('foundations');
+
+    // Lesson 1: no def, no f-strings, no input(), no loops, no type hints
+    const lesson1Code = [
+      ...foundations[0].sections.map((s) => s.example?.code ?? ''),
+      foundations[0].challenge.starterCode,
+      foundations[0].challenge.solutionCode,
+    ].join('\n');
+    expect(lesson1Code).not.toMatch(/\bdef\s+/);
+    expect(lesson1Code).not.toMatch(/\bf["']/);
+    expect(lesson1Code).not.toMatch(/\binput\(/);
+    expect(lesson1Code).not.toMatch(/\b(for|while)\s+/);
+
+    // Lessons 1-4: no def functions before Lesson 5 introduces def
+    for (const lesson of foundations.slice(0, 4)) {
+      const allCode = [
+        ...lesson.sections.map((s) => s.example?.code ?? ''),
+        lesson.challenge.starterCode,
+        lesson.challenge.solutionCode,
+      ].join('\n');
+      expect(allCode).not.toMatch(/\bdef\s+/);
+    }
+
+    // All of Track 1 (Lessons 1-7): no function return type annotations (->)
+    for (const lesson of foundations) {
+      const allCode = [
+        ...lesson.sections.map((s) => s.example?.code ?? ''),
+        lesson.challenge.starterCode,
+        lesson.challenge.solutionCode,
+      ].join('\n');
+      expect(allCode).not.toMatch(/\)\s*->\s*/);
+    }
+  });
+
+  it('supports lesson lookup and prev/next navigation', () => {
+    const first = getLessonById(LESSONS[0].id);
+    expect(first?.number).toBe(1);
+    const adjFirst = getAdjacentLessons(LESSONS[0].id);
+    expect(adjFirst.prev).toBeUndefined();
+    expect(adjFirst.next?.id).toBe(LESSONS[1].id);
+
+    const last = LESSONS[LESSONS.length - 1];
+    const adjLast = getAdjacentLessons(last.id);
+    expect(adjLast.next).toBeUndefined();
+    expect(adjLast.prev?.id).toBe(LESSONS[LESSONS.length - 2].id);
+  });
+
+  it('keeps all curriculum and template text strictly audience-neutral', () => {
+    const serialized = JSON.stringify({ TRACKS, LESSONS, PLAYGROUND_TEMPLATES });
+    expect(serialized).not.toMatch(/\b(high school|professional|college|ap cs)\b/i);
+  });
+});
