@@ -82,6 +82,25 @@ describe('Curriculum Integrity', () => {
     expect(adjLast.prev?.id).toBe(LESSONS[LESSONS.length - 2].id);
   });
 
+  it('provides 10+ runnable real-data examples in every Data & Visualization lesson', () => {
+    const dataLessons = getLessonsByTrack('data');
+    expect(dataLessons).toHaveLength(3);
+
+    for (const lesson of dataLessons) {
+      const examples = lesson.sections.flatMap((s) => [
+        ...(s.example ? [s.example] : []),
+        ...(s.examples ?? []),
+      ]);
+      expect(examples.length).toBeGreaterThanOrEqual(10);
+      expect(Object.keys(lesson.files ?? {}).length).toBeGreaterThanOrEqual(3);
+      for (const ex of examples) {
+        expect(ex.title.trim().length).toBeGreaterThan(3);
+        expect(ex.description.trim().length).toBeGreaterThan(5);
+        expect(ex.code.trim().length).toBeGreaterThan(20);
+      }
+    }
+  });
+
   it('keeps all curriculum and template text strictly audience-neutral', () => {
     const serialized = JSON.stringify({ TRACKS, LESSONS, PLAYGROUND_TEMPLATES });
     expect(serialized).not.toMatch(/\b(high school|professional|college|ap cs)\b/i);

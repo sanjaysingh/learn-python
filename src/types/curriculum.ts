@@ -17,6 +17,7 @@ export interface LessonSection {
     body: string;
   };
   example?: CodeExample;
+  examples?: CodeExample[];
 }
 
 export interface ChallengeTestCase {
