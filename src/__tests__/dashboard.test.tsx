@@ -16,10 +16,11 @@ describe('DashboardPage', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('Core Foundations')).toBeInTheDocument();
-    expect(screen.getByText('Applied & Modern Python')).toBeInTheDocument();
-    expect(screen.getByText('Web Application Development')).toBeInTheDocument();
-    expect(screen.getByText('Data & Scientific Computing')).toBeInTheDocument();
+    // Track titles appear in both the study ledger and syllabus cards
+    expect(screen.getAllByText('Core Foundations').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Applied & Modern Python').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Web Application Development').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Data & Scientific Computing').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('0%')).toBeInTheDocument();
 
     const bodyText = document.body.textContent ?? '';

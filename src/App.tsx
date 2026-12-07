@@ -7,13 +7,15 @@ import { PlaygroundPage } from './pages/PlaygroundPage';
 import { SetupPage } from './pages/SetupPage';
 import { pythonEngine } from './runtime/pythonEngine';
 import { useAppStore } from './store/useAppStore';
+import { isDarkTheme } from './themes/themes';
 
 export function App() {
   const theme = useAppStore((s) => s.theme);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
+    root.dataset.theme = theme;
+    if (isDarkTheme(theme)) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
@@ -29,7 +31,7 @@ export function App() {
 
   return (
     <HashRouter>
-      <div className="h-full flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <div className="h-full flex flex-col bg-[var(--bg)] text-[var(--ink)]">
         <Navbar />
         <Routes>
           <Route path="/" element={<DashboardPage />} />

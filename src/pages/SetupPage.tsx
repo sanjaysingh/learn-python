@@ -37,7 +37,7 @@ function renderInlineCode(text: string) {
     part.startsWith('`') && part.endsWith('`') && part.length > 2 ? (
       <code
         key={idx}
-        className="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-blue-700 dark:text-blue-300 font-mono text-[0.92em]"
+        className="px-1.5 py-0.5 font-mono text-[0.92em] bg-[var(--inline-code-bg)] text-[var(--inline-code-fg)]"
       >
         {part.slice(1, -1)}
       </code>
@@ -61,21 +61,21 @@ function CommandBlock({ label, code }: CommandBlockProps) {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-950">
-      <div className="px-3.5 py-2 border-b border-slate-800 bg-slate-900/90 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-mono text-slate-400">
+    <div className="overflow-hidden bg-[var(--code-bg)] border border-[var(--code-border)]">
+      <div className="px-3.5 py-2 border-b border-[var(--code-border)] bg-[var(--code-header)] flex items-center justify-between gap-2">
+        <span className="text-[11px] font-mono text-[var(--code-muted)]">
           {label ?? 'Terminal'}
         </span>
         <button
           type="button"
           onClick={() => void handleCopy()}
-          className="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium inline-flex items-center gap-1 transition-colors"
+          className="px-2 py-0.5 text-[11px] font-medium inline-flex items-center gap-1 transition-colors bg-[var(--surface-hover)] text-[var(--code-fg)] hover:opacity-90"
           aria-label={`Copy ${label ?? 'command'}`}
         >
           {copied ? (
             <>
-              <Check className="w-3 h-3 text-emerald-400" />
-              <span className="text-emerald-300">Copied</span>
+              <Check className="w-3 h-3 text-[var(--run)]" />
+              <span className="text-[var(--run)]">Copied</span>
             </>
           ) : (
             <>
@@ -85,7 +85,7 @@ function CommandBlock({ label, code }: CommandBlockProps) {
           )}
         </button>
       </div>
-      <pre className="p-3.5 text-xs font-mono text-slate-100 overflow-x-auto leading-relaxed whitespace-pre">
+      <pre className="p-3.5 text-xs font-mono text-[var(--code-fg)] overflow-x-auto leading-relaxed whitespace-pre">
         {code}
       </pre>
     </div>
@@ -334,17 +334,17 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
     <main className="flex-1 overflow-y-auto">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
         {/* Hero Banner */}
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-emerald-50/40 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/25 p-6 sm:p-8 shadow-sm space-y-5">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold bg-[var(--run-soft)] text-[var(--run)]">
                 <Laptop className="w-3.5 h-3.5" />
                 <span>Local Computer Setup · Windows, macOS &amp; Linux</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)]">
                 Configure Python on Your Computer
               </h1>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
                 PyCraft lets you learn immediately in the browser, and when you are ready to
                 build standalone apps, automate files, or push projects to GitHub, follow this
                 step-by-step guide to set up a clean local Python 3.12+ workflow.
@@ -352,18 +352,18 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             </div>
 
             {/* Setup Checklist Progress Card */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/80 p-4 min-w-[250px] space-y-2.5 shrink-0">
+            <div className="border border-[var(--border)] bg-[var(--bg-subtle)] p-4 min-w-[250px] space-y-2.5 shrink-0">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                <span className="font-semibold text-[var(--ink-secondary)]">
                   Setup Checklist
                 </span>
-                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="font-mono font-bold text-[var(--run)]">
                   {completedSteps.length}/{CHECKLIST_STEPS.length} ({progressPct}%)
                 </span>
               </div>
-              <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="w-full h-2 bg-[var(--border)] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                  className="h-full bg-[var(--run)] transition-all duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -375,12 +375,12 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
                       key={step.id}
                       type="button"
                       onClick={() => toggleStep(step.id)}
-                      className="w-full text-left flex items-center gap-2 text-xs py-0.5 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white"
+                      className="w-full text-left flex items-center gap-2 text-xs py-0.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] cursor-pointer"
                     >
                       {checked ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--run)] shrink-0" />
                       ) : (
-                        <Circle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                        <Circle className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
                       )}
                       <span className={checked ? 'line-through opacity-60' : ''}>
                         {step.label}
@@ -403,10 +403,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
                   role="tab"
                   aria-selected={active}
                   onClick={() => setOs(tab.id)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 border transition-all ${
+                  className={`px-4 py-2 text-sm font-semibold flex items-center gap-2 border transition-all cursor-pointer ${
                     active
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500'
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                      : 'bg-[var(--surface)] text-[var(--ink-secondary)] border-[var(--border)] hover:border-[var(--accent-border)]'
                   }`}
                 >
                   <Terminal className="w-4 h-4" />
@@ -415,7 +415,7 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
                     className={`text-[11px] font-normal px-1.5 py-0.2 rounded ${
                       active
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                        : 'bg-[var(--bg-subtle)] text-[var(--ink-muted)]'
                     }`}
                   >
                     {tab.shell}
@@ -427,18 +427,18 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
         </section>
 
         {/* Step 1: Install Python */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 space-y-4">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 font-mono text-xs font-bold flex items-center justify-center shrink-0 bg-[var(--accent)] text-[var(--accent-ink)]">
                 1
               </span>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-semibold text-[var(--ink)]">
                   Install Python 3.12+ on{' '}
                   {os === 'windows' ? 'Windows' : os === 'macos' ? 'macOS' : 'Linux'}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Choose the standard package manager for your platform or download from python.org.
                 </p>
               </div>
@@ -446,10 +446,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             <button
               type="button"
               onClick={() => toggleStep('install')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium border shrink-0 transition-colors ${
+              className={`px-2.5 py-1 text-xs font-medium border shrink-0 transition-colors cursor-pointer ${
                 completedSteps.includes('install')
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-[var(--run)]'
+                  : 'border-[var(--border)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {completedSteps.includes('install') ? 'Done' : 'Mark done'}
@@ -458,7 +458,7 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
 
           {os === 'linux' && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">
+              <span className="text-xs font-medium text-[var(--ink-muted)] mr-1">
                 Distro:
               </span>
               {(
@@ -472,10 +472,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
                   key={d.id}
                   type="button"
                   onClick={() => setDistro(d.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                  className={`px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer ${
                     distro === d.id
-                      ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100'
-                      : 'bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+                      ? 'bg-[var(--ink)] text-[var(--surface)] border-[var(--ink)]'
+                      : 'bg-[var(--surface)] text-[var(--ink-secondary)] border-[var(--border)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   {d.label}
@@ -487,8 +487,8 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
           <CommandBlock label={installSnippet.primaryLabel} code={installSnippet.primaryCode} />
 
           {os === 'windows' && (
-            <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 p-3.5 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+            <div className="border border-[var(--trace-border)] bg-[var(--trace-soft)] p-3.5 text-xs text-[var(--ink)] flex items-start gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-[var(--trace)] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <div className="font-semibold">
                   Using the python.org graphical installer instead of winget?
@@ -512,8 +512,8 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
           )}
 
           {os === 'macos' && (
-            <div className="rounded-xl border border-blue-200 dark:border-blue-500/30 bg-blue-50/70 dark:bg-blue-500/10 p-3.5 text-xs text-blue-950 dark:text-blue-100 flex items-start gap-2.5">
-              <Sparkles className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+            <div className="border border-[var(--accent-border)] bg-[var(--accent-soft)] p-3.5 text-xs text-[var(--ink)] flex items-start gap-2.5">
+              <Sparkles className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <div className="font-semibold">Prefer a graphical installer?</div>
                 <p className="leading-relaxed opacity-90">
@@ -534,8 +534,8 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
           )}
 
           {os === 'linux' && (
-            <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 dark:bg-amber-500/10 p-3.5 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+            <div className="border border-[var(--trace-border)] bg-[var(--trace-soft)] p-3.5 text-xs text-[var(--ink)] flex items-start gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-[var(--trace)] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <div className="font-semibold">Never run sudo pip install</div>
                 <p className="leading-relaxed opacity-90">
@@ -551,17 +551,17 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
         </section>
 
         {/* Step 2: Verify Installation */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 space-y-4">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 font-mono text-xs font-bold flex items-center justify-center shrink-0 bg-[var(--accent)] text-[var(--accent-ink)]">
                 2
               </span>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-semibold text-[var(--ink)]">
                   Verify Your Installation
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Open a fresh terminal window and confirm Python and pip respond cleanly.
                 </p>
               </div>
@@ -569,10 +569,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             <button
               type="button"
               onClick={() => toggleStep('verify')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium border shrink-0 transition-colors ${
+              className={`px-2.5 py-1 text-xs font-medium border shrink-0 transition-colors cursor-pointer ${
                 completedSteps.includes('verify')
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-[var(--run)]'
+                  : 'border-[var(--border)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {completedSteps.includes('verify') ? 'Done' : 'Mark done'}
@@ -586,17 +586,17 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
         </section>
 
         {/* Step 3: Virtual Environments */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 space-y-4">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 font-mono text-xs font-bold flex items-center justify-center shrink-0 bg-[var(--accent)] text-[var(--accent-ink)]">
                 3
               </span>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-semibold text-[var(--ink)]">
                   Create &amp; Activate a Virtual Environment (<code className="font-mono">.venv</code>)
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Virtual environments isolate each project&apos;s packages so upgrades in one project never break another.
                 </p>
               </div>
@@ -604,10 +604,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             <button
               type="button"
               onClick={() => toggleStep('venv')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium border shrink-0 transition-colors ${
+              className={`px-2.5 py-1 text-xs font-medium border shrink-0 transition-colors cursor-pointer ${
                 completedSteps.includes('venv')
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-[var(--run)]'
+                  : 'border-[var(--border)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {completedSteps.includes('venv') ? 'Done' : 'Mark done'}
@@ -619,23 +619,23 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             code={venvCode}
           />
 
-          <p className="text-xs text-slate-600 dark:text-slate-400">
-            Remember to add <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">.venv/</code> to your <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">.gitignore</code> file so you never commit installed libraries to Git.
+          <p className="text-xs text-[var(--ink-muted)]">
+            Remember to add <code className="px-1 py-0.5 font-mono bg-[var(--inline-code-bg)]">.venv/</code> to your <code className="px-1 py-0.5 font-mono bg-[var(--inline-code-bg)]">.gitignore</code> file so you never commit installed libraries to Git.
           </p>
         </section>
 
         {/* Step 4: Interactive Package Command Builder + Smoke Test */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 space-y-4">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 font-mono text-xs font-bold flex items-center justify-center shrink-0 bg-[var(--accent)] text-[var(--accent-ink)]">
                 4
               </span>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-semibold text-[var(--ink)]">
                   Install Packages &amp; Run a Local Smoke Test
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Toggle the libraries you want below to customize your install command and test script.
                 </p>
               </div>
@@ -643,10 +643,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             <button
               type="button"
               onClick={() => toggleStep('packages')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium border shrink-0 transition-colors ${
+              className={`px-2.5 py-1 text-xs font-medium border shrink-0 transition-colors cursor-pointer ${
                 completedSteps.includes('packages')
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-[var(--run)]'
+                  : 'border-[var(--border)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {completedSteps.includes('packages') ? 'Done' : 'Mark done'}
@@ -654,8 +654,8 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
           </div>
 
           <div className="space-y-2">
-            <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <div className="text-xs font-semibold text-[var(--ink-secondary)] flex items-center gap-1.5">
+              <Package className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>Select Packages to Install:</span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -667,10 +667,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
                     type="button"
                     onClick={() => togglePackage(pkg.name)}
                     aria-pressed={selected}
-                    className={`px-3 py-1.5 rounded-xl text-xs border transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 text-xs border transition-all flex items-center gap-1.5 cursor-pointer ${
                       selected
-                        ? 'bg-blue-50 border-blue-300 text-blue-800 dark:bg-blue-500/15 dark:border-blue-500/40 dark:text-blue-200 font-semibold'
-                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-400'
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--ink)] font-semibold'
+                        : 'bg-[var(--bg-subtle)] border-[var(--border)] text-[var(--ink-muted)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     <span className="font-mono">{pkg.name}</span>
@@ -689,17 +689,17 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
         </section>
 
         {/* Step 5: Editor Setup */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 space-y-4">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="w-7 h-7 rounded-full bg-blue-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 font-mono text-xs font-bold flex items-center justify-center shrink-0 bg-[var(--accent)] text-[var(--accent-ink)]">
                 5
               </span>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-semibold text-[var(--ink)]">
                   Configure Your Editor (VS Code / Cursor)
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Connect your editor to your <code className="font-mono">.venv</code> for autocomplete, type checking, and one-click debugging.
                 </p>
               </div>
@@ -707,10 +707,10 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             <button
               type="button"
               onClick={() => toggleStep('editor')}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium border shrink-0 transition-colors ${
+              className={`px-2.5 py-1 text-xs font-medium border shrink-0 transition-colors cursor-pointer ${
                 completedSteps.includes('editor')
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-[var(--run)]'
+                  : 'border-[var(--border)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               {completedSteps.includes('editor') ? 'Done' : 'Mark done'}
@@ -718,30 +718,30 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5">
-              <div className="font-semibold text-slate-900 dark:text-white">
+            <div className="border border-[var(--border)] bg-[var(--bg-subtle)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">
                 1. Install Extensions
               </div>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-[var(--ink-muted)] leading-relaxed">
                 Install the official <strong>Python</strong> extension (includes Pylance type
                 analysis) and <strong>Ruff</strong> for instant linting and auto-formatting on save.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5">
-              <div className="font-semibold text-slate-900 dark:text-white">
+            <div className="border border-[var(--border)] bg-[var(--bg-subtle)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">
                 2. Select Your .venv Interpreter
               </div>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                Press <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[11px]">{shortcutPalette}</kbd>,
+              <p className="text-[var(--ink-muted)] leading-relaxed">
+                Press <kbd className="px-1.5 py-0.5 font-mono text-[11px] bg-[var(--inline-code-bg)]">{shortcutPalette}</kbd>,
                 type <strong>Python: Select Interpreter</strong>, and pick the entry inside{' '}
                 <code className="font-mono">.venv</code>.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5">
-              <div className="font-semibold text-slate-900 dark:text-white">
+            <div className="border border-[var(--border)] bg-[var(--bg-subtle)] p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--ink)]">
                 3. Export from PyCraft
               </div>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-[var(--ink-muted)] leading-relaxed">
                 Click the <strong>Download (.py)</strong> icon in any PyCraft lesson or the
                 Playground, drop the file into your project folder, and run it locally with{' '}
                 <code className="font-mono">python filename.py</code>.
@@ -751,14 +751,14 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
         </section>
 
         {/* Troubleshooting */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 sm:p-6 space-y-4">
+        <section className="border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2.5">
-            <Wrench className="w-5 h-5 text-amber-500" />
+            <Wrench className="w-5 h-5 text-[var(--trace)]" />
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-semibold text-[var(--ink)]">
                 Common {os === 'windows' ? 'Windows' : os === 'macos' ? 'macOS' : 'Linux'} Troubleshooting
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--ink-muted)]">
                 Quick fixes for the most frequent local setup snags on this OS.
               </p>
             </div>
@@ -768,12 +768,12 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
             {troubleshootingItems.map((item) => (
               <div
                 key={item.issue}
-                className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-1.5"
+                className="border border-[var(--border)] bg-[var(--bg-subtle)] p-4 space-y-1.5"
               >
-                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                <div className="text-xs font-semibold text-[var(--ink)]">
                   {renderInlineCode(item.issue)}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                   {renderInlineCode(item.fix)}
                 </p>
               </div>
@@ -782,26 +782,26 @@ for pkg in [${checkImports || "'json', 'sqlite3'"}]:
         </section>
 
         {/* Bottom CTA back to learning */}
-        <section className="rounded-2xl border border-blue-200/80 dark:border-blue-500/30 bg-blue-50/50 dark:bg-blue-500/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="border border-[var(--accent-border)] bg-[var(--accent-soft)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-semibold text-[var(--ink)]">
               Ready to practice right now?
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+            <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
               Jump back into interactive lessons or test code directly in the browser Playground.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
               to="/"
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90"
             >
               <span>Browse Curriculum</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               to="/playground"
-              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 border border-[var(--border-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--ink)] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
             >
               <Code2 className="w-3.5 h-3.5" />
               <span>Open Playground</span>

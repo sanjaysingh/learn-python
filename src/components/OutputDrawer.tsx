@@ -98,7 +98,7 @@ export function OutputDrawer({
     label: string;
     icon: typeof Terminal;
     badge?: string | number;
-    badgeTone?: 'emerald' | 'rose' | 'blue' | 'amber';
+    badgeTone?: 'run' | 'danger' | 'accent' | 'trace';
   }> = [
     { id: 'console', label: 'Console', icon: Terminal },
     {
@@ -106,7 +106,7 @@ export function OutputDrawer({
       label: 'Step Trace',
       icon: Sparkles,
       badge: trace?.steps.length ? trace.steps.length : undefined,
-      badgeTone: 'amber',
+      badgeTone: 'trace',
     },
     ...(hasChallengeTests
       ? [
@@ -117,7 +117,7 @@ export function OutputDrawer({
             badge: testResult
               ? `${testResult.results.filter((r) => r.passed).length}/${testResult.results.length}`
               : undefined,
-            badgeTone: (testResult?.allPassed ? 'emerald' : 'rose') as 'emerald' | 'rose',
+            badgeTone: (testResult?.allPassed ? 'run' : 'danger') as 'run' | 'danger',
           },
         ]
       : []),
@@ -126,28 +126,41 @@ export function OutputDrawer({
       label: 'Plots & Tables',
       icon: BarChart3,
       badge: visualCount > 0 ? visualCount : undefined,
-      badgeTone: 'blue',
+      badgeTone: 'accent',
     },
     {
       id: 'web',
       label: 'Web Preview',
       icon: Globe,
       badge: execution?.hasWebApp ? 'Live' : undefined,
-      badgeTone: 'emerald',
+      badgeTone: 'run',
     },
     {
       id: 'files',
       label: 'Files',
       icon: FileText,
       badge: files.length > 0 ? files.length : undefined,
-      badgeTone: 'blue',
+      badgeTone: 'accent',
     },
   ];
 
+  const badgeStyle = (tone?: 'run' | 'danger' | 'accent' | 'trace') => {
+    if (tone === 'run') {
+      return { backgroundColor: 'var(--run-soft)', color: 'var(--run)' };
+    }
+    if (tone === 'danger') {
+      return { backgroundColor: 'var(--danger-soft)', color: 'var(--danger)' };
+    }
+    if (tone === 'trace') {
+      return { backgroundColor: 'var(--trace-soft)', color: 'var(--trace)' };
+    }
+    return { backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' };
+  };
+
   return (
-    <div className="h-full flex flex-col bg-white dark:bg-slate-950 overflow-hidden">
+    <div className="h-full flex flex-col bg-[var(--surface)] overflow-hidden">
       {/* Tab Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 px-2 shrink-0 overflow-x-auto">
+      <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-subtle)] px-2 shrink-0 overflow-x-auto">
         <div className="flex items-center gap-0.5" role="tablist">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -159,25 +172,24 @@ export function OutputDrawer({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onTabChange(tab.id)}
-                className={`px-2.5 py-2 text-xs font-medium flex items-center gap-1.5 border-b-2 transition-colors whitespace-nowrap ${
+                className={`px-2.5 py-2 text-xs font-medium flex items-center gap-1.5 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300'
-                    : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    ? 'border-[var(--accent)] text-[var(--ink)]'
+                    : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon
+                  className="w-3.5 h-3.5"
+                  style={{ color: active ? 'var(--accent)' : undefined }}
+                />
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && (
                   <span
-                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-semibold ${
-                      tab.badgeTone === 'emerald'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
-                        : tab.badgeTone === 'rose'
-                          ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300'
-                          : tab.badgeTone === 'amber'
-                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
-                            : 'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300'
-                    }`}
+                    className="px-1.5 py-0.2 text-[10px] font-mono font-semibold"
+                    style={{
+                      ...badgeStyle(tab.badgeTone),
+                      borderRadius: 'var(--radius-sm)',
+                    }}
                   >
                     {tab.badge}
                   </span>
@@ -188,7 +200,7 @@ export function OutputDrawer({
         </div>
 
         {execution && (
-          <span className="hidden sm:inline text-[11px] font-mono text-slate-400 px-2 shrink-0">
+          <span className="hidden sm:inline text-[11px] font-mono text-[var(--ink-muted)] px-2 shrink-0">
             {execution.durationMs}ms
           </span>
         )}
@@ -200,11 +212,11 @@ export function OutputDrawer({
         {activeTab === 'console' && (
           <div className="h-full flex flex-col overflow-hidden">
             {/* Collapsible Stdin Input Box */}
-            <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 shrink-0">
+            <div className="border-b border-[var(--border)] bg-[var(--bg)] shrink-0">
               <button
                 type="button"
                 onClick={() => setShowStdin((s) => !s)}
-                className="w-full px-3 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400 flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800/50"
+                className="w-full px-3.5 py-1.5 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] flex items-center justify-between hover:bg-[var(--surface-hover)] transition-colors cursor-pointer"
               >
                 <span>
                   Program Inputs (stdin for <code className="font-mono">input()</code>)
@@ -217,32 +229,47 @@ export function OutputDrawer({
                 )}
               </button>
               {showStdin && (
-                <div className="px-3 pb-2.5">
+                <div className="px-3.5 pb-2.5">
                   <textarea
                     value={stdin}
                     onChange={(e) => onStdinChange(e.target.value)}
                     rows={2}
                     placeholder="Enter one value per line if your program calls input()..."
-                    className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs font-mono resize-y"
+                    className="w-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] px-2.5 py-1.5 text-xs font-mono resize-y focus:outline-none focus:border-[var(--accent)]"
+                    style={{ borderRadius: 'var(--radius-sm)' }}
                   />
                 </div>
               )}
             </div>
 
-            <div className="flex-1 overflow-auto p-3 space-y-3">
+            <div className="flex-1 overflow-auto p-3.5 space-y-3">
               {!execution && !rawError && (
-                <div className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">
-                  Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl+Enter</kbd> or click <strong>Run</strong> to execute your Python code.
+                <div className="text-xs text-[var(--ink-muted)] py-8 text-center">
+                  Press{' '}
+                  <kbd
+                    className="px-1.5 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] text-[var(--ink)] font-mono"
+                    style={{ borderRadius: 'var(--radius-sm)' }}
+                  >
+                    Ctrl+Enter
+                  </kbd>{' '}
+                  or click <strong className="text-[var(--ink)]">Run</strong> to execute
+                  your Python code.
                 </div>
               )}
 
               {execution?.stdout && (
                 <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1.5">
                     Standard Output
                   </div>
                   <pre
-                    className="p-3 rounded-lg bg-slate-950 text-slate-100 text-xs font-mono whitespace-pre-wrap overflow-x-auto"
+                    className="p-3.5 text-xs font-mono whitespace-pre-wrap overflow-x-auto border"
+                    style={{
+                      backgroundColor: 'var(--code-bg)',
+                      color: 'var(--code-fg)',
+                      borderColor: 'var(--code-border)',
+                      borderRadius: 'var(--radius-sm)',
+                    }}
                     data-testid="console-stdout"
                   >
                     {execution.stdout}
@@ -252,10 +279,18 @@ export function OutputDrawer({
 
               {execution?.stderr && (
                 <div>
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-500 mb-1">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--trace)] mb-1.5">
                     Standard Error
                   </div>
-                  <pre className="p-3 rounded-lg bg-amber-950/80 text-amber-100 text-xs font-mono whitespace-pre-wrap overflow-x-auto">
+                  <pre
+                    className="p-3.5 text-xs font-mono whitespace-pre-wrap overflow-x-auto border"
+                    style={{
+                      backgroundColor: 'var(--trace-soft)',
+                      borderColor: 'var(--trace-border)',
+                      color: 'var(--ink)',
+                      borderRadius: 'var(--radius-sm)',
+                    }}
+                  >
                     {execution.stderr}
                   </pre>
                 </div>
@@ -263,22 +298,35 @@ export function OutputDrawer({
 
               {friendlyError && (
                 <div
-                  className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 p-3 space-y-2"
+                  className="border p-3.5 space-y-2"
+                  style={{
+                    backgroundColor: 'var(--danger-soft)',
+                    borderColor: 'var(--danger-border)',
+                    borderRadius: 'var(--radius-md)',
+                  }}
                   data-testid="friendly-error-card"
                 >
-                  <div className="flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5">
+                    <AlertTriangle className="w-4 h-4 text-[var(--danger)] shrink-0 mt-0.5" />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-semibold text-rose-900 dark:text-rose-200">
+                        <span className="text-xs font-semibold text-[var(--ink)]">
                           {friendlyError.headline}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-rose-200/70 dark:bg-rose-500/20 text-[10px] font-mono text-rose-900 dark:text-rose-200">
+                        <span
+                          className="px-1.5 py-0.5 text-[10px] font-mono border"
+                          style={{
+                            borderColor: 'var(--danger-border)',
+                            color: 'var(--danger)',
+                            backgroundColor: 'var(--surface)',
+                            borderRadius: 'var(--radius-sm)',
+                          }}
+                        >
                           {friendlyError.errorType}
                           {friendlyError.lineNumber ? ` · Line ${friendlyError.lineNumber}` : ''}
                         </span>
                       </div>
-                      <p className="text-xs text-rose-800/90 dark:text-rose-200/80 mt-1">
+                      <p className="text-xs text-[var(--ink-secondary)] mt-1 leading-relaxed">
                         {friendlyError.explanation}
                       </p>
                       {friendlyError.tips.length > 0 && (
@@ -286,9 +334,9 @@ export function OutputDrawer({
                           {friendlyError.tips.map((tip, idx) => (
                             <li
                               key={idx}
-                              className="text-xs text-rose-900/90 dark:text-rose-100/90 flex items-start gap-1.5"
+                              className="text-xs text-[var(--ink-secondary)] flex items-start gap-1.5"
                             >
-                              <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                              <Lightbulb className="w-3.5 h-3.5 text-[var(--trace)] shrink-0 mt-0.5" />
                               <span>{tip}</span>
                             </li>
                           ))}
@@ -301,17 +349,33 @@ export function OutputDrawer({
 
               {rawError && (
                 <details open={!friendlyError} className="group">
-                  <summary className="text-[11px] font-medium text-slate-500 dark:text-slate-400 cursor-pointer hover:text-slate-700 dark:hover:text-slate-200">
+                  <summary className="text-[11px] font-mono text-[var(--ink-muted)] cursor-pointer hover:text-[var(--ink)]">
                     Full Python Traceback
                   </summary>
-                  <pre className="mt-1.5 p-3 rounded-lg bg-slate-950 text-rose-300 text-xs font-mono whitespace-pre-wrap overflow-x-auto">
+                  <pre
+                    className="mt-1.5 p-3 text-xs font-mono whitespace-pre-wrap overflow-x-auto border"
+                    style={{
+                      backgroundColor: 'var(--code-bg)',
+                      borderColor: 'var(--code-border)',
+                      color: '#f0a6a6',
+                      borderRadius: 'var(--radius-sm)',
+                    }}
+                  >
                     {rawError}
                   </pre>
                 </details>
               )}
 
               {execution && !execution.stdout && !execution.stderr && !rawError && (
-                <div className="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 rounded-lg p-3">
+                <div
+                  className="text-xs border p-3"
+                  style={{
+                    backgroundColor: 'var(--run-soft)',
+                    borderColor: 'var(--run-border)',
+                    color: 'var(--run)',
+                    borderRadius: 'var(--radius-sm)',
+                  }}
+                >
                   Program finished with no console output ({execution.durationMs}ms).
                   {execution.hasWebApp &&
                     ' Your MiniApp is live — switch to the Web Preview tab to test routes.'}
@@ -348,14 +412,14 @@ export function OutputDrawer({
 
         {/* PLOTS & TABLES TAB */}
         {activeTab === 'plots' && (
-          <div className="h-full overflow-auto p-3 space-y-4">
+          <div className="h-full overflow-auto p-3.5 space-y-4">
             {visualCount === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 dark:text-slate-400">
-                <BarChart3 className="w-8 h-8 text-blue-500 mb-3" />
-                <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              <div className="h-full flex flex-col items-center justify-center p-6 text-center text-[var(--ink-muted)]">
+                <BarChart3 className="w-7 h-7 text-[var(--accent)] mb-3" />
+                <p className="text-sm font-medium text-[var(--ink)]">
                   Charts &amp; DataFrames Appear Here
                 </p>
-                <p className="text-xs mt-1 max-w-sm">
+                <p className="text-xs mt-1 max-w-sm leading-relaxed">
                   Use <code className="font-mono">matplotlib.pyplot.show()</code> to render
                   charts or <code className="font-mono">display(df)</code> to view styled
                   Pandas tables.
@@ -366,16 +430,17 @@ export function OutputDrawer({
                 {plots.map((plot, idx) => (
                   <div
                     key={plot.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+                    className="border border-[var(--border)] bg-[var(--bg)] overflow-hidden"
+                    style={{ borderRadius: 'var(--radius-md)' }}
                   >
-                    <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-700 dark:text-slate-200">
+                    <div className="px-3.5 py-2 border-b border-[var(--border)] flex items-center justify-between text-xs">
+                      <span className="font-mono font-medium text-[var(--ink)]">
                         Figure {idx + 1}
                       </span>
                       <a
                         href={plot.dataUrl}
                         download={`pycraft-figure-${idx + 1}.png`}
-                        className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                        className="text-[var(--accent)] hover:underline flex items-center gap-1"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Download PNG</span>
@@ -385,7 +450,7 @@ export function OutputDrawer({
                       <img
                         src={plot.dataUrl}
                         alt={`Matplotlib plot ${idx + 1}`}
-                        className="max-w-full h-auto rounded"
+                        className="max-w-full h-auto"
                         data-testid="matplotlib-plot"
                       />
                     </div>
@@ -395,13 +460,12 @@ export function OutputDrawer({
                 {tables.map((tbl) => (
                   <div
                     key={tbl.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
+                    className="border border-[var(--border)] overflow-hidden"
+                    style={{ borderRadius: 'var(--radius-md)' }}
                   >
-                    <div className="px-3 py-2 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-800 dark:text-slate-100">
-                        {tbl.title}
-                      </span>
-                      <span className="text-slate-500 dark:text-slate-400 font-mono">
+                    <div className="px-3.5 py-2 bg-[var(--bg-subtle)] border-b border-[var(--border)] flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--ink)]">{tbl.title}</span>
+                      <span className="text-[var(--ink-muted)] font-mono">
                         {tbl.totalRows} row{tbl.totalRows === 1 ? '' : 's'} ×{' '}
                         {tbl.columns.length} cols
                       </span>
@@ -411,28 +475,25 @@ export function OutputDrawer({
                         className="w-full text-xs text-left border-collapse"
                         data-testid="dataframe-table"
                       >
-                        <thead className="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200">
+                        <thead className="bg-[var(--bg)] text-[var(--ink)]">
                           <tr>
                             {tbl.columns.map((col) => (
                               <th
                                 key={col}
-                                className="px-3 py-2 font-mono font-semibold border-b border-slate-200 dark:border-slate-700 whitespace-nowrap"
+                                className="px-3 py-2 font-mono font-semibold border-b border-[var(--border)] whitespace-nowrap"
                               >
                                 {col}
                               </th>
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-[var(--border)]">
                           {tbl.rows.map((row, rIdx) => (
-                            <tr
-                              key={rIdx}
-                              className="hover:bg-slate-50 dark:hover:bg-slate-900/60"
-                            >
+                            <tr key={rIdx} className="hover:bg-[var(--surface-hover)]">
                               {row.map((cell, cIdx) => (
                                 <td
                                   key={cIdx}
-                                  className="px-3 py-1.5 font-mono text-slate-700 dark:text-slate-300 whitespace-nowrap"
+                                  className="px-3 py-1.5 font-mono text-[var(--ink-secondary)] whitespace-nowrap"
                                 >
                                   {cell}
                                 </td>
@@ -451,16 +512,19 @@ export function OutputDrawer({
 
         {/* TESTS TAB */}
         {activeTab === 'tests' && (
-          <div className="h-full overflow-auto p-3 space-y-3">
+          <div className="h-full overflow-auto p-3.5 space-y-3">
             {!testResult ? (
-              <div className="h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 dark:text-slate-400">
-                <FlaskConical className="w-8 h-8 text-blue-500 mb-3" />
-                <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+              <div className="h-full flex flex-col items-center justify-center p-6 text-center text-[var(--ink-muted)]">
+                <FlaskConical className="w-7 h-7 text-[var(--accent)] mb-3" />
+                <p className="text-sm font-medium text-[var(--ink)]">
                   Automated Challenge Verification
                 </p>
-                <p className="text-xs mt-1 max-w-sm">
-                  Click <strong>Run Tests</strong> (or press{' '}
-                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">
+                <p className="text-xs mt-1 max-w-sm leading-relaxed">
+                  Click <strong className="text-[var(--ink)]">Run Tests</strong> (or press{' '}
+                  <kbd
+                    className="px-1.5 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] text-[var(--ink)] font-mono"
+                    style={{ borderRadius: 'var(--radius-sm)' }}
+                  >
                     Shift+Enter
                   </kbd>
                   ) to check your solution against all unit tests.
@@ -470,7 +534,12 @@ export function OutputDrawer({
                     type="button"
                     onClick={onRunTests}
                     disabled={isRunning}
-                    className="mt-4 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 disabled:opacity-50"
+                    className="mt-4 px-4 py-2 text-xs font-medium flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--accent)',
+                      color: 'var(--accent-ink)',
+                      borderRadius: 'var(--radius-sm)',
+                    }}
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>Run Tests</span>
@@ -480,26 +549,31 @@ export function OutputDrawer({
             ) : (
               <>
                 <div
-                  className={`rounded-xl p-3 border flex items-center justify-between gap-2 ${
-                    testResult.allPassed
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-200'
-                      : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-500/10 dark:border-rose-500/30 dark:text-rose-200'
-                  }`}
+                  className="p-3.5 border flex items-center justify-between gap-2"
+                  style={{
+                    backgroundColor: testResult.allPassed
+                      ? 'var(--run-soft)'
+                      : 'var(--danger-soft)',
+                    borderColor: testResult.allPassed
+                      ? 'var(--run-border)'
+                      : 'var(--danger-border)',
+                    borderRadius: 'var(--radius-md)',
+                  }}
                   data-testid="test-summary-banner"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     {testResult.allPassed ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--run)] shrink-0" />
                     ) : (
-                      <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
+                      <XCircle className="w-5 h-5 text-[var(--danger)] shrink-0" />
                     )}
                     <div>
-                      <div className="text-xs font-semibold">
+                      <div className="text-xs font-semibold text-[var(--ink)]">
                         {testResult.allPassed
                           ? 'All tests passed — lesson marked complete!'
                           : `${testResult.results.filter((r) => r.passed).length} of ${testResult.results.length} tests passed`}
                       </div>
-                      <div className="text-[11px] opacity-80">
+                      <div className="text-[11px] font-mono text-[var(--ink-muted)]">
                         Completed in {testResult.durationMs}ms
                       </div>
                     </div>
@@ -510,29 +584,43 @@ export function OutputDrawer({
                   {testResult.results.map((res, idx) => (
                     <div
                       key={`${res.name}-${idx}`}
-                      className={`rounded-lg border p-2.5 text-xs ${
-                        res.passed
-                          ? 'border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/5'
-                          : 'border-rose-200 dark:border-rose-500/25 bg-rose-50/40 dark:bg-rose-500/5'
-                      }`}
+                      className="border p-3 text-xs"
+                      style={{
+                        borderColor: res.passed
+                          ? 'var(--run-border)'
+                          : 'var(--danger-border)',
+                        backgroundColor: res.passed
+                          ? 'var(--run-soft)'
+                          : 'var(--danger-soft)',
+                        borderRadius: 'var(--radius-sm)',
+                      }}
                     >
                       <div className="flex items-center gap-2">
                         {res.passed ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[var(--run)] shrink-0" />
                         ) : (
-                          <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                          <XCircle className="w-4 h-4 text-[var(--danger)] shrink-0" />
                         )}
-                        <span className="font-medium text-slate-900 dark:text-slate-100">
-                          {res.name}
-                        </span>
+                        <span className="font-medium text-[var(--ink)]">{res.name}</span>
                         {res.hidden && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400">
+                          <span
+                            className="px-1.5 py-0.5 bg-[var(--surface)] border border-[var(--border)] text-[10px] font-mono text-[var(--ink-muted)]"
+                            style={{ borderRadius: 'var(--radius-sm)' }}
+                          >
                             edge case
                           </span>
                         )}
                       </div>
                       {res.error && (
-                        <pre className="mt-2 p-2 rounded bg-slate-950 text-rose-300 font-mono text-[11px] whitespace-pre-wrap">
+                        <pre
+                          className="mt-2 p-2.5 font-mono text-[11px] whitespace-pre-wrap border"
+                          style={{
+                            backgroundColor: 'var(--code-bg)',
+                            borderColor: 'var(--code-border)',
+                            color: '#f0a6a6',
+                            borderRadius: 'var(--radius-sm)',
+                          }}
+                        >
                           {res.error}
                         </pre>
                       )}
@@ -548,16 +636,16 @@ export function OutputDrawer({
         {activeTab === 'files' && (
           <div className="h-full flex overflow-hidden">
             {files.length === 0 ? (
-              <div className="w-full flex flex-col items-center justify-center p-6 text-center text-slate-500 dark:text-slate-400">
-                <FileText className="w-8 h-8 text-slate-400 mb-2" />
-                <p className="text-xs">
+              <div className="w-full flex flex-col items-center justify-center p-6 text-center text-[var(--ink-muted)]">
+                <FileText className="w-7 h-7 opacity-50 mb-2" />
+                <p className="text-xs max-w-xs leading-relaxed">
                   No workspace files yet. Run a script that reads datasets or writes files with{' '}
                   <code className="font-mono">open(&quot;out.txt&quot;, &quot;w&quot;)</code>.
                 </p>
               </div>
             ) : (
               <>
-                <div className="w-44 shrink-0 border-r border-slate-200 dark:border-slate-800 overflow-y-auto p-2 space-y-1 bg-slate-50/60 dark:bg-slate-900/40">
+                <div className="w-44 shrink-0 border-r border-[var(--border)] overflow-y-auto p-2 space-y-1 bg-[var(--bg)]">
                   {files.map((f) => {
                     const active = activeFileObj?.name === f.name;
                     return (
@@ -565,24 +653,25 @@ export function OutputDrawer({
                         key={f.name}
                         type="button"
                         onClick={() => setSelectedFile(f.name)}
-                        className={`w-full text-left px-2 py-1.5 rounded-md text-xs font-mono truncate flex items-center justify-between gap-1 ${
+                        className={`w-full text-left px-2.5 py-1.5 text-xs font-mono truncate flex items-center justify-between gap-1 cursor-pointer transition-colors ${
                           active
-                            ? 'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-200 font-semibold'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                            : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink)]'
                         }`}
+                        style={{ borderRadius: 'var(--radius-sm)' }}
                       >
                         <span className="truncate">{f.name}</span>
                       </button>
                     );
                   })}
                 </div>
-                <div className="flex-1 overflow-auto p-3 flex flex-col gap-2">
+                <div className="flex-1 overflow-auto p-3.5 flex flex-col gap-2">
                   {activeFileObj && (
                     <>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="font-mono font-semibold text-[var(--ink)]">
                           {activeFileObj.name}{' '}
-                          <span className="font-normal text-slate-400">
+                          <span className="font-normal text-[var(--ink-muted)]">
                             ({activeFileObj.size} bytes)
                           </span>
                         </span>
@@ -591,13 +680,21 @@ export function OutputDrawer({
                           onClick={() =>
                             downloadTextFile(activeFileObj.name, activeFileObj.content)
                           }
-                          className="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                          className="text-[var(--accent)] hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download</span>
                         </button>
                       </div>
-                      <pre className="flex-1 p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 text-xs font-mono whitespace-pre-wrap overflow-auto">
+                      <pre
+                        className="flex-1 p-3.5 border text-xs font-mono whitespace-pre-wrap overflow-auto"
+                        style={{
+                          backgroundColor: 'var(--code-bg)',
+                          borderColor: 'var(--code-border)',
+                          color: 'var(--code-fg)',
+                          borderRadius: 'var(--radius-sm)',
+                        }}
+                      >
                         {activeFileObj.content}
                       </pre>
                     </>

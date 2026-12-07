@@ -1,16 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import {
-  BookOpen,
-  CheckCircle2,
-  Code2,
-  Laptop,
-  Loader2,
-  Moon,
-  Sun,
-  Terminal,
-  AlertCircle,
-} from 'lucide-react';
+import { AlertCircle, Loader2, Moon, Sun } from 'lucide-react';
 import { LESSONS } from '../data/curriculum';
 import { pythonEngine, type EngineStatusEvent } from '../runtime/pythonEngine';
 import { useAppStore } from '../store/useAppStore';
@@ -33,96 +23,109 @@ export function Navbar() {
   const isPlayground = location.pathname.startsWith('/playground');
   const isSetup = location.pathname.startsWith('/setup');
 
+  const navLinkClass = (active: boolean) =>
+    `relative h-14 px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium flex items-center transition-colors ${
+      active
+        ? 'text-[var(--ink)]'
+        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+    }`;
+
   return (
-    <header className="h-14 shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur px-4 flex items-center justify-between gap-3 z-20">
-      <div className="flex items-center gap-5 min-w-0">
+    <header className="h-14 shrink-0 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm px-4 sm:px-6 flex items-center justify-between gap-3 z-30">
+      <div className="flex items-center gap-5 sm:gap-7 min-w-0">
         <Link
           to="/"
-          className="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900 dark:text-white shrink-0"
+          className="flex items-center gap-2.5 text-[var(--ink)] shrink-0 group"
         >
-          <span className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
-            <Terminal className="w-4 h-4" />
+          <span
+            className="w-7 h-7 bg-[var(--ink)] text-[var(--surface)] flex items-center justify-center font-mono text-[11px] font-semibold tracking-tighter relative"
+            style={{ borderRadius: 'var(--radius-sm)' }}
+            aria-hidden="true"
+          >
+            Py
+            <span
+              className="w-1.5 h-1.5 rounded-full absolute -bottom-0.5 -right-0.5 ring-2 ring-[var(--surface)]"
+              style={{ backgroundColor: 'var(--accent)' }}
+            />
           </span>
-          <span className="text-base">PyCraft</span>
+          <span className="font-display text-lg font-semibold tracking-tight leading-none">
+            PyCraft
+          </span>
         </Link>
 
         <nav className="flex items-center gap-1" aria-label="Main navigation">
-          <Link
-            to="/"
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
-              isCurriculum
-                ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/70'
-            }`}
-          >
-            <BookOpen className="w-4 h-4" />
+          <Link to="/" className={navLinkClass(isCurriculum)}>
             <span>Curriculum</span>
+            {isCurriculum && (
+              <span
+                className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+            )}
           </Link>
-          <Link
-            to="/playground"
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
-              isPlayground
-                ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/70'
-            }`}
-          >
-            <Code2 className="w-4 h-4" />
+          <Link to="/playground" className={navLinkClass(isPlayground)}>
             <span>Playground</span>
+            {isPlayground && (
+              <span
+                className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+            )}
           </Link>
-          <Link
-            to="/setup"
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-colors ${
-              isSetup
-                ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/70'
-            }`}
-          >
-            <Laptop className="w-4 h-4" />
+          <Link to="/setup" className={navLinkClass(isSetup)}>
             <span className="hidden sm:inline">Local Setup</span>
             <span className="sm:hidden">Setup</span>
+            {isSetup && (
+              <span
+                className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+            )}
           </Link>
         </nav>
       </div>
 
-      <div className="flex items-center gap-2.5 shrink-0">
-        {/* Runtime status pill */}
+      <div className="flex items-center gap-3 shrink-0">
         <div
-          className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${
-            engineStatus.status === 'ready'
-              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30'
-              : engineStatus.status === 'error'
-                ? 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30'
-                : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30'
-          }`}
+          className="hidden md:flex items-center gap-2 text-[11px] font-mono text-[var(--ink-muted)]"
           title={engineStatus.detail}
         >
           {engineStatus.status === 'ready' ? (
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ backgroundColor: 'var(--run)' }}
+            />
           ) : engineStatus.status === 'error' ? (
-            <AlertCircle className="w-3.5 h-3.5" />
+            <AlertCircle className="w-3.5 h-3.5 text-[var(--danger)] shrink-0" />
           ) : (
-            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <Loader2 className="w-3 h-3 animate-spin text-[var(--trace)] shrink-0" />
           )}
-          <span className="max-w-[180px] truncate">{engineStatus.detail}</span>
+          <span className="max-w-[165px] truncate">{engineStatus.detail}</span>
         </div>
 
-        {/* Completion pill */}
+        <span
+          className="hidden md:inline-block h-4 w-px bg-[var(--border)]"
+          aria-hidden="true"
+        />
+
         <Link
           to="/"
-          className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
           title="Completed lessons"
         >
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-          <span>
-            {completedCount}/{LESSONS.length} done
+          <span className="text-[var(--ink)] font-semibold">{completedCount}</span>
+          <span>/</span>
+          <span>{LESSONS.length}</span>
+          <span className="text-[10px] uppercase tracking-wider hidden lg:inline">
+            done
           </span>
         </Link>
 
-        {/* Theme toggle */}
         <button
           type="button"
           onClick={toggleTheme}
-          className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="h-8 w-8 flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+          style={{ borderRadius: 'var(--radius-sm)' }}
           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
         >

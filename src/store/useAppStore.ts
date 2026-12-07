@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { DEFAULT_THEME, normalizeThemeId, type ThemeId } from '../themes/themes';
 
 export interface PlaygroundScript {
   id: string;
@@ -20,7 +21,7 @@ export interface PersistedBackup {
 }
 
 interface AppState {
-  theme: 'light' | 'dark';
+  theme: ThemeId;
   completedLessons: string[];
   savedCode: Record<string, string>;
   revealedHints: Record<string, number>;
@@ -28,7 +29,7 @@ interface AppState {
   playgroundScripts: PlaygroundScript[];
   activePlaygroundId: string;
 
-  setTheme: (theme: 'light' | 'dark') => void;
+  setTheme: (theme: ThemeId) => void;
   toggleTheme: () => void;
   markLessonCompleted: (lessonId: string) => void;
   saveLessonCode: (lessonId: string, code: string) => void;
@@ -73,7 +74,7 @@ print("Sum:", sum(nums))
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      theme: 'dark',
+      theme: DEFAULT_THEME,
       completedLessons: [],
       savedCode: {},
       revealedHints: {},
@@ -81,7 +82,7 @@ export const useAppStore = create<AppState>()(
       playgroundScripts: DEFAULT_PLAYGROUND_SCRIPTS,
       activePlaygroundId: DEFAULT_SCRIPT_ID,
 
-      setTheme: (theme) => set({ theme }),
+      setTheme: (theme) => set({ theme: normalizeThemeId(theme) }),
       toggleTheme: () =>
         set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' })),
 
@@ -228,6 +229,11 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'pycraft-storage-v1',
+      merge: (persisted, current) => {
+        const merged = { ...current, ...(persisted as Partial<AppState>) };
+        merged.theme = normalizeThemeId(merged.theme);
+        return merged;
+      },
     },
   ),
 );

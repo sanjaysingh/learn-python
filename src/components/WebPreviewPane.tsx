@@ -16,20 +16,20 @@ interface WebPreviewPaneProps {
 }
 
 const METHOD_COLORS: Record<string, string> = {
-  GET: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300',
-  POST: 'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300',
-  PUT: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300',
-  DELETE: 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300',
+  GET: 'bg-[var(--run-soft)] text-[var(--run)]',
+  POST: 'bg-[var(--accent-soft)] text-[var(--accent)]',
+  PUT: 'bg-[var(--trace-soft)] text-[var(--trace)]',
+  DELETE: 'bg-[var(--danger-soft)] text-[var(--danger)]',
 };
 
 function statusColor(status: number): string {
   if (status >= 200 && status < 300) {
-    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300';
+    return 'bg-[var(--run-soft)] text-[var(--run)]';
   }
   if (status >= 400 && status < 500) {
-    return 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300';
+    return 'bg-[var(--trace-soft)] text-[var(--trace)]';
   }
-  return 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300';
+  return 'bg-[var(--danger-soft)] text-[var(--danger)]';
 }
 
 export function WebPreviewPane({
@@ -72,9 +72,9 @@ export function WebPreviewPane({
 
   if (!hasWebApp) {
     return (
-      <div className="h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 dark:text-slate-400">
-        <Globe className="w-8 h-8 text-emerald-500 mb-3" />
-        <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+      <div className="h-full flex flex-col items-center justify-center p-6 text-center text-[var(--ink-muted)]">
+        <Globe className="w-8 h-8 text-[var(--run)] mb-3" />
+        <p className="text-sm font-medium text-[var(--ink)]">
           In-Browser HTTP Simulator &amp; HTML Preview
         </p>
         <p className="text-xs mt-1 max-w-sm">
@@ -86,7 +86,7 @@ export function WebPreviewPane({
           type="button"
           onClick={onStartApp}
           disabled={isRunning}
-          className="mt-4 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition-colors disabled:opacity-50"
+          className="mt-4 px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 bg-[var(--run)] text-[var(--run-ink)] cursor-pointer"
         >
           <Play className="w-3.5 h-3.5" />
           <span>{isRunning ? 'Starting...' : 'Run & Start Web App'}</span>
@@ -98,12 +98,12 @@ export function WebPreviewPane({
   return (
     <div className="h-full flex flex-col overflow-hidden">
       {/* Request bar */}
-      <div className="p-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-2 shrink-0">
+      <div className="p-2.5 border-b border-[var(--border)] bg-[var(--bg-subtle)] space-y-2 shrink-0">
         <div className="flex items-center gap-2">
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value as WebHttpRequest['method'])}
-            className="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono font-semibold"
+            className="px-2 py-1.5 border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] text-xs font-mono font-semibold"
             aria-label="HTTP Method"
           >
             <option value="GET">GET</option>
@@ -122,7 +122,7 @@ export function WebPreviewPane({
               }
             }}
             placeholder="/tasks or /greet/Maya?excited=true"
-            className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
+            className="flex-1 px-2.5 py-1.5 border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] text-xs font-mono"
             aria-label="Request path"
           />
 
@@ -130,7 +130,7 @@ export function WebPreviewPane({
             type="button"
             disabled={sending}
             onClick={() => void executeRequest({ method, path, body })}
-            className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
+            className="px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50 bg-[var(--run)] text-[var(--run-ink)] cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>{sending ? 'Sending...' : 'Send'}</span>
@@ -143,14 +143,14 @@ export function WebPreviewPane({
             onChange={(e) => setBody(e.target.value)}
             rows={2}
             placeholder='Request body, e.g. {"title": "Build API"} or author=Maya&body=Hello'
-            className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono resize-none"
+            className="w-full px-2.5 py-1.5 border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] text-xs font-mono resize-none"
             aria-label="Request body"
           />
         )}
 
         {/* Quick presets or discovered routes */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 mr-1">Quick test:</span>
+          <span className="text-[11px] text-[var(--ink-muted)] mr-1">Quick test:</span>
           {presets && presets.length > 0
             ? presets.map((preset) => (
                 <button
@@ -166,7 +166,7 @@ export function WebPreviewPane({
                       body: preset.body ?? '',
                     });
                   }}
-                  className="px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400 text-[11px] font-mono flex items-center gap-1.5 transition-colors"
+                  className="px-2 py-0.5 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent-border)] text-[11px] font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span
                     className={`px-1 rounded text-[10px] font-semibold ${
@@ -190,7 +190,7 @@ export function WebPreviewPane({
                       void executeRequest({ method: m, path: route.path, body: '' });
                     }
                   }}
-                  className="px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400 text-[11px] font-mono flex items-center gap-1.5"
+                  className="px-2 py-0.5 border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent-border)] text-[11px] font-mono flex items-center gap-1.5 cursor-pointer"
                 >
                   <span
                     className={`px-1 rounded text-[10px] font-semibold ${
@@ -208,7 +208,7 @@ export function WebPreviewPane({
       {/* Response Viewer */}
       <div className="flex-1 overflow-auto p-3">
         {!response ? (
-          <div className="h-full flex items-center justify-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="h-full flex items-center justify-center text-xs text-[var(--ink-muted)]">
             Click a quick test route above or press Send to invoke your Python web handler.
           </div>
         ) : (
@@ -220,21 +220,21 @@ export function WebPreviewPane({
                 >
                   HTTP {response.status}
                 </span>
-                <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                <span className="text-[var(--ink-muted)] font-mono text-[11px]">
                   {response.contentType}
                 </span>
-                <span className="text-slate-400 text-[11px]">{response.durationMs}ms</span>
+                <span className="text-[var(--ink-muted)] text-[11px]">{response.durationMs}ms</span>
               </div>
 
               {response.isHtml && (
-                <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden text-xs">
+                <div className="flex items-center border border-[var(--border)] overflow-hidden text-xs">
                   <button
                     type="button"
                     onClick={() => setViewMode('preview')}
                     className={`px-2.5 py-1 flex items-center gap-1 ${
                       viewMode === 'preview'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'bg-[var(--surface)] text-[var(--ink-secondary)]'
                     }`}
                   >
                     <Eye className="w-3 h-3" />
@@ -245,8 +245,8 @@ export function WebPreviewPane({
                     onClick={() => setViewMode('raw')}
                     className={`px-2.5 py-1 flex items-center gap-1 ${
                       viewMode === 'raw'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'bg-[var(--surface)] text-[var(--ink-secondary)]'
                     }`}
                   >
                     <Code className="w-3 h-3" />
@@ -261,10 +261,10 @@ export function WebPreviewPane({
                 title="Sandboxed HTML Response Preview"
                 sandbox=""
                 srcDoc={response.body}
-                className="flex-1 min-h-[180px] w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white"
+                className="flex-1 min-h-[180px] w-full border border-[var(--border)] bg-[var(--surface)]"
               />
             ) : (
-              <pre className="flex-1 p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-100 text-xs font-mono whitespace-pre-wrap overflow-auto">
+              <pre className="flex-1 p-3 border border-[var(--code-border)] bg-[var(--code-bg)] text-[var(--code-fg)] text-xs font-mono whitespace-pre-wrap overflow-auto">
                 {response.body}
               </pre>
             )}
