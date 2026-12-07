@@ -7,15 +7,8 @@ import {
 } from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { python } from '@codemirror/lang-python';
-import {
-  bracketMatching,
-  defaultHighlightStyle,
-  indentOnInput,
-  indentUnit,
-  syntaxHighlighting,
-} from '@codemirror/language';
+import { bracketMatching, indentOnInput, indentUnit } from '@codemirror/language';
 import { Compartment, EditorState, StateEffect, StateField } from '@codemirror/state';
-import { oneDark } from '@codemirror/theme-one-dark';
 import {
   Decoration,
   type DecorationSet,
@@ -27,6 +20,8 @@ import {
   keymap,
   lineNumbers,
 } from '@codemirror/view';
+import { getEditorBackground, getEditorThemeExtension } from '../themes/editorThemes';
+import type { ThemeId } from '../themes/themes';
 
 const setTraceLineEffect = StateEffect.define<number | null>();
 
@@ -86,28 +81,10 @@ const traceGutter = gutter({
   },
 });
 
-const lightTheme = EditorView.theme({
-  '&': {
-    backgroundColor: '#ffffff',
-    color: '#0f172a',
-  },
-  '.cm-gutters': {
-    backgroundColor: '#f8fafc',
-    color: '#64748b',
-    borderRight: '1px solid #e2e8f0',
-  },
-  '.cm-activeLine': {
-    backgroundColor: 'rgba(59, 130, 246, 0.06)',
-  },
-  '.cm-activeLineGutter': {
-    backgroundColor: 'rgba(59, 130, 246, 0.08)',
-  },
-});
-
 interface CodeEditorProps {
   value: string;
   onChange: (value: string) => void;
-  theme: 'light' | 'dark';
+  theme: ThemeId;
   activeLine?: number | null;
   onRun?: () => void;
   onRunTests?: () => void;
@@ -174,8 +151,7 @@ export function CodeEditor({
         closeBrackets(),
         autocompletion(),
         python(),
-        syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
-        themeCompartment.of(theme === 'dark' ? oneDark : lightTheme),
+        themeCompartment.of(getEditorThemeExtension(theme)),
         runKeymap,
         keymap.of([
           indentWithTab,
@@ -218,14 +194,12 @@ export function CodeEditor({
     }
   }, [value]);
 
-  // Sync light/dark theme dynamically
+  // Sync studio theme dynamically
   useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
     view.dispatch({
-      effects: themeCompartmentRef.current.reconfigure(
-        theme === 'dark' ? oneDark : lightTheme,
-      ),
+      effects: themeCompartmentRef.current.reconfigure(getEditorThemeExtension(theme)),
     });
   }, [theme]);
 
@@ -251,7 +225,8 @@ export function CodeEditor({
   return (
     <div
       ref={containerRef}
-      className="h-full w-full overflow-hidden bg-white dark:bg-[#282c34]"
+      style={{ backgroundColor: getEditorBackground(theme) }}
+      className="h-full w-full overflow-hidden"
       data-testid="code-editor"
     />
   );

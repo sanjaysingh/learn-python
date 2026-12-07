@@ -2,60 +2,49 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  Clock,
-  Code2,
-  Compass,
+  ArrowUpRight,
+  Check,
   Download,
-  Globe,
-  Laptop,
-  Layers,
   RotateCcw,
-  Sparkles,
-  Terminal,
   Upload,
 } from 'lucide-react';
 import { getLessonsByTrack, LESSONS, TRACKS } from '../data/curriculum';
 import { useAppStore } from '../store/useAppStore';
 import type { Track } from '../types/curriculum';
 
-const TRACK_ICON: Record<Track['icon'], typeof Compass> = {
-  compass: Compass,
-  layers: Layers,
-  globe: Globe,
-  chart: BarChart3,
+const TRACK_COLOR_VAR: Record<Track['accent'], string> = {
+  blue: 'var(--track-1)',
+  violet: 'var(--track-2)',
+  emerald: 'var(--track-3)',
+  amber: 'var(--track-4)',
 };
 
-const TRACK_STYLES: Record<
-  Track['accent'],
-  { border: string; iconBg: string; bar: string; pill: string }
-> = {
-  blue: {
-    border: 'border-blue-200/80 dark:border-blue-500/25',
-    iconBg: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300',
-    bar: 'bg-blue-600 dark:bg-blue-500',
-    pill: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300',
+const CAPABILITIES = [
+  {
+    num: '01',
+    title: 'Step-by-Step Visualizer',
+    desc: 'Scrub execution line-by-line to inspect call stack frames, object IDs, and list aliasing.',
   },
-  violet: {
-    border: 'border-violet-200/80 dark:border-violet-500/25',
-    iconBg: 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
-    bar: 'bg-violet-600 dark:bg-violet-500',
-    pill: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+  {
+    num: '02',
+    title: 'Automated Test Suite',
+    desc: 'Practical requirements, progressive hints, and instant unit tests built into every lesson.',
   },
-  emerald: {
-    border: 'border-emerald-200/80 dark:border-emerald-500/25',
-    iconBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-    bar: 'bg-emerald-600 dark:bg-emerald-500',
-    pill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+  {
+    num: '03',
+    title: 'Live Web & SQLite Lab',
+    desc: 'Author decorator routes and SQLite APIs, dispatch HTTP requests, and preview HTML live.',
   },
-  amber: {
-    border: 'border-amber-200/80 dark:border-amber-500/25',
-    iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-    bar: 'bg-amber-500',
-    pill: 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
+  {
+    num: '04',
+    title: 'NumPy, Pandas & Plots',
+    desc: 'Run vectorized math, explore formatted DataFrames, and render Matplotlib figures natively.',
   },
-};
+];
+
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
 
 export function DashboardPage() {
   const completedLessons = useAppStore((s) => s.completedLessons);
@@ -109,149 +98,169 @@ export function DashboardPage() {
   };
 
   return (
-    <main className="flex-1 overflow-y-auto">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+    <main className="flex-1 overflow-y-auto studio-canvas">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-9 sm:py-14 space-y-12 sm:space-y-14">
         {/* Hero */}
-        <section className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-blue-50/40 to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/30 p-6 sm:p-9 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-            <div className="lg:col-span-2 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-300">
-                <Terminal className="w-3.5 h-3.5" />
-                <span>100% In-Browser Python 3.12 · Zero Setup</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Learn Python by Building &amp; Tracing Real Programs
-              </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                Write real Python right in your browser, step through variables and memory
-                line-by-line, verify solutions with automated unit tests, test SQLite-backed
-                web APIs, and plot charts with NumPy, Pandas, and Matplotlib.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  to={`/learn/${nextLesson.id}`}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-colors"
-                >
-                  <span>
-                    {completedLessons.length > 0 || lastLessonId
-                      ? `Continue: ${nextLesson.number}. ${nextLesson.title}`
-                      : 'Start Lesson 1'}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/playground"
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-                >
-                  <Code2 className="w-4 h-4" />
-                  <span>Open Sandbox Playground</span>
-                </Link>
-                <Link
-                  to="/setup"
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-                >
-                  <Laptop className="w-4 h-4" />
-                  <span>Local Setup Guide</span>
-                </Link>
-              </div>
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          <div className="lg:col-span-8 space-y-5">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              <span className="inline-flex items-center gap-2 text-[var(--accent)] font-semibold">
+                <span
+                  className="w-2 h-2"
+                  style={{ backgroundColor: 'var(--accent)' }}
+                />
+                Python 3.12 · In-Browser Studio
+              </span>
+              <span className="opacity-40">/</span>
+              <span>Zero Setup</span>
+              <span className="opacity-40">/</span>
+              <span>{LESSONS.length} Hands-On Lessons</span>
             </div>
 
-            {/* Progress Card */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/80 p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Your Progress
+            <h1 className="font-display text-4xl sm:text-[3.25rem] font-semibold tracking-[-0.03em] leading-[1.05] text-[var(--ink)]">
+              Learn Python by{' '}
+              <span className="text-[var(--accent)]">building &amp; tracing</span>{' '}
+              real programs
+            </h1>
+
+            <p className="text-[15px] sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
+              Write real Python right in your browser, step through variables and memory
+              line-by-line, verify solutions with automated unit tests, test SQLite-backed
+              web APIs, and plot charts with NumPy, Pandas, and Matplotlib.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to={`/learn/${nextLesson.id}`}
+                className="px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-ink)',
+                  borderRadius: 'var(--radius-sm)',
+                }}
+              >
+                <span>
+                  {completedLessons.length > 0 || lastLessonId
+                    ? `Continue: ${nextLesson.number}. ${nextLesson.title}`
+                    : 'Start Lesson 01'}
                 </span>
-                <span className="text-lg font-bold font-mono text-blue-600 dark:text-blue-400">
-                  {completionPct}%
-                </span>
-              </div>
-              <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-blue-600 dark:bg-blue-500 transition-all duration-500"
-                  style={{ width: `${completionPct}%` }}
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3 border border-slate-200/70 dark:border-slate-800">
-                  <div className="text-slate-500 dark:text-slate-400">Completed</div>
-                  <div className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
-                    {completedLessons.length}{' '}
-                    <span className="text-xs font-normal text-slate-400">
-                      / {LESSONS.length}
-                    </span>
-                  </div>
-                </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-900 p-3 border border-slate-200/70 dark:border-slate-800">
-                  <div className="text-slate-500 dark:text-slate-400">Tracks</div>
-                  <div className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
-                    {TRACKS.length}
-                  </div>
-                </div>
-              </div>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                to="/playground"
+                className="px-4 py-2.5 border border-[var(--border-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--ink)] text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+                style={{ borderRadius: 'var(--radius-sm)' }}
+              >
+                <span>Open Playground</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+              </Link>
+
+              <Link
+                to="/setup"
+                className="px-3 py-2.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] inline-flex items-center gap-1 transition-colors underline-offset-4 hover:underline"
+              >
+                <span>Local Setup Guide</span>
+              </Link>
             </div>
           </div>
+
+          {/* Right Column: Minimalist Study Ledger */}
+          <aside className="lg:col-span-4 lg:border-l lg:border-[var(--border)] lg:pl-8 space-y-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                Study Ledger
+              </span>
+              <span className="font-mono text-xs text-[var(--ink-muted)]">
+                {completedLessons.length} / {LESSONS.length} completed
+              </span>
+            </div>
+
+            <div className="flex items-baseline gap-3">
+              <span className="font-display text-5xl font-medium tracking-tight text-[var(--ink)] tabular-nums">
+                {completionPct}%
+              </span>
+              <span className="text-xs text-[var(--ink-muted)]">
+                across {TRACKS.length} tracks
+              </span>
+            </div>
+
+            {/* Per-track segmented hairline meter */}
+            <div className="space-y-2.5 pt-1">
+              {TRACKS.map((track) => {
+                const trackLessons = getLessonsByTrack(track.id);
+                const done = trackLessons.filter((l) =>
+                  completedLessons.includes(l.id),
+                ).length;
+                const pct = Math.round((done / trackLessons.length) * 100);
+                const colorVar = TRACK_COLOR_VAR[track.accent];
+
+                return (
+                  <div key={track.id} className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="text-[var(--ink-secondary)] truncate pr-2">
+                        <span className="font-mono text-[var(--ink-muted)] mr-1.5">
+                          {pad2(track.order)}
+                        </span>
+                        {track.title}
+                      </span>
+                      <span className="font-mono text-[var(--ink-muted)] shrink-0">
+                        {done}/{trackLessons.length}
+                      </span>
+                    </div>
+                    <div className="h-[3px] w-full bg-[var(--border)] overflow-hidden">
+                      <div
+                        className="h-full transition-all duration-500"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: colorVar,
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </aside>
         </section>
 
-        {/* Feature Highlights */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {[
-            {
-              icon: Sparkles,
-              title: 'Step-by-Step Visualizer',
-              desc: 'Scrub execution line-by-line to inspect call stack frames, object IDs, and aliasing.',
-            },
-            {
-              icon: CheckCircle2,
-              title: 'Automated Test Suite',
-              desc: 'Every lesson includes practical requirements, progressive hints, and instant unit tests.',
-            },
-            {
-              icon: Globe,
-              title: 'Live Web & SQLite Lab',
-              desc: 'Write decorator routes and SQLite APIs, then send GET/POST requests and preview HTML.',
-            },
-            {
-              icon: BarChart3,
-              title: 'NumPy, Pandas & Plots',
-              desc: 'Run vectorized math, explore styled DataFrames, and render Matplotlib figures natively.',
-            },
-          ].map((feat) => {
-            const Icon = feat.icon;
-            return (
-              <div
-                key={feat.title}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 space-y-2"
-              >
-                <Icon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-                  {feat.title}
-                </h2>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {feat.desc}
-                </p>
+        {/* Numbered Capabilities Strip */}
+        <section className="border-y border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
+          {CAPABILITIES.map((cap) => (
+            <div key={cap.num} className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0 space-y-1.5">
+              <div className="font-mono text-[11px] text-[var(--accent)] font-medium">
+                {cap.num}
               </div>
-            );
-          })}
+              <h2 className="text-sm font-semibold text-[var(--ink)] tracking-tight">
+                {cap.title}
+              </h2>
+              <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+                {cap.desc}
+              </p>
+            </div>
+          ))}
         </section>
 
-        {/* 4 Curriculum Tracks */}
+        {/* 4 Curriculum Tracks — Editorial Syllabus */}
         <section className="space-y-6">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Curriculum Tracks
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Start from Track 1 or jump directly to any topic — every lesson is unlocked and
-              ready to run.
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                Syllabus
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[var(--ink)] mt-1">
+                Curriculum Tracks
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--ink-muted)] max-w-md sm:text-right">
+              Start from Track 01 or jump directly into any topic — every lesson is
+              unlocked and ready to execute.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {TRACKS.map((track) => {
-              const Icon = TRACK_ICON[track.icon];
-              const styles = TRACK_STYLES[track.accent];
+              const colorVar = TRACK_COLOR_VAR[track.accent];
               const lessons = getLessonsByTrack(track.id);
               const doneInTrack = lessons.filter((l) =>
                 completedLessons.includes(l.id),
@@ -259,104 +268,117 @@ export function DashboardPage() {
               const pct = Math.round((doneInTrack / lessons.length) * 100);
 
               return (
-                <div
+                <article
                   key={track.id}
-                  className={`rounded-2xl border ${styles.border} bg-white dark:bg-slate-900/70 overflow-hidden flex flex-col shadow-xs`}
+                  className="border border-[var(--border)] bg-[var(--surface)] overflow-hidden flex flex-col"
+                  style={{
+                    borderRadius: 'var(--radius-md)',
+                    boxShadow: 'var(--shadow-subtle)',
+                  }}
                 >
-                  <div className="p-5 border-b border-slate-100 dark:border-slate-800 space-y-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${styles.iconBg}`}
+                  {/* Signature hairline accent bar */}
+                  <div className="h-[3px] w-full" style={{ backgroundColor: colorVar }} />
+
+                  <div className="p-5 sm:p-6 border-b border-[var(--border)] space-y-3">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <div
+                          className="text-[11px] font-mono uppercase tracking-[0.14em] font-medium"
+                          style={{ color: colorVar }}
                         >
-                          <Icon className="w-5 h-5" />
-                        </span>
-                        <div>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            Track {track.order}
-                          </div>
-                          <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                            {track.title}
-                          </h3>
+                          Track {pad2(track.order)}
                         </div>
+                        <h3 className="font-display text-xl font-medium text-[var(--ink)] mt-0.5 tracking-tight">
+                          {track.title}
+                        </h3>
                       </div>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 ${styles.pill}`}
-                      >
+                      <span className="font-mono text-xs px-2 py-0.5 border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] shrink-0">
                         {doneInTrack}/{lessons.length}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                       {track.description}
                     </p>
 
-                    <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div className="h-[2px] w-full bg-[var(--border)] overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${styles.bar} transition-all duration-500`}
-                        style={{ width: `${pct}%` }}
+                        className="h-full transition-all duration-500"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: colorVar,
+                        }}
                       />
                     </div>
                   </div>
 
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800/80 flex-1">
+                  <div className="divide-y divide-[var(--border)] flex-1">
                     {lessons.map((lesson) => {
                       const done = completedLessons.includes(lesson.id);
                       return (
                         <Link
                           key={lesson.id}
                           to={`/learn/${lesson.id}`}
-                          className="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
+                          className="px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--surface-hover)] transition-colors group"
                         >
-                          <div className="flex items-start gap-3 min-w-0">
+                          <div className="flex items-start gap-3.5 min-w-0">
                             <span
-                              className={`w-6 h-6 rounded-full text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${
-                                done
-                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
-                                  : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                              }`}
+                              className="w-6 h-6 text-[11px] font-mono font-medium flex items-center justify-center shrink-0 mt-0.5 border"
+                              style={{
+                                borderRadius: 'var(--radius-sm)',
+                                backgroundColor: done
+                                  ? 'var(--run-soft)'
+                                  : 'var(--bg-subtle)',
+                                borderColor: done
+                                  ? 'var(--run-border)'
+                                  : 'var(--border)',
+                                color: done ? 'var(--run)' : 'var(--ink-muted)',
+                              }}
                             >
-                              {done ? <CheckCircle2 className="w-4 h-4" /> : lesson.number}
+                              {done ? (
+                                <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                              ) : (
+                                pad2(lesson.number)
+                              )}
                             </span>
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                              <div className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors truncate">
                                 {lesson.title}
                               </div>
-                              <div className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                                Project: {lesson.projectTitle}
+                              <div className="text-xs text-[var(--ink-muted)] truncate mt-0.5">
+                                {lesson.projectTitle}
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0 text-xs text-slate-400">
-                            <span className="hidden sm:inline-flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
+                          <div className="flex items-center gap-3 shrink-0 text-xs font-mono text-[var(--ink-muted)]">
+                            <span className="hidden sm:inline">
                               {lesson.estimatedMinutes}m
                             </span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform text-slate-400 group-hover:text-blue-500" />
+                            <ArrowRight className="w-3.5 h-3.5 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] transition-all" />
                           </div>
                         </Link>
                       );
                     })}
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         </section>
 
-        {/* Local Progress & Backup Footer */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-              Local Progress &amp; Backup
+        {/* Quiet Local Progress & Backup Ledger */}
+        <section className="border-t border-[var(--border)] pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+              Local Storage &amp; Backup
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              All code edits and completed lessons are saved locally in your browser. Export a
-              JSON backup anytime to transfer across devices.
+            <p className="text-xs text-[var(--ink-secondary)]">
+              Code edits and completed lessons are stored locally in your browser. Export a
+              JSON snapshot anytime to transfer across devices.
             </p>
             {backupNotice && (
-              <p className="text-xs text-blue-600 dark:text-blue-400 mt-1.5 font-medium">
+              <p className="text-xs font-medium text-[var(--accent)] pt-0.5">
                 {backupNotice}
               </p>
             )}
@@ -366,18 +388,20 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={handleExport}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              style={{ borderRadius: 'var(--radius-sm)' }}
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
               <span>Export JSON</span>
             </button>
 
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--ink)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              style={{ borderRadius: 'var(--radius-sm)' }}
             >
-              <Upload className="w-3.5 h-3.5" />
+              <Upload className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
               <span>Import JSON</span>
             </button>
             <input
@@ -392,7 +416,8 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 inline-flex items-center gap-1.5"
+                className="px-3 py-1.5 text-xs font-medium text-[var(--danger)] hover:bg-[var(--danger-soft)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -406,14 +431,15 @@ export function DashboardPage() {
                     setConfirmReset(false);
                     setBackupNotice('All local progress cleared.');
                   }}
-                  className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold"
+                  className="px-2.5 py-1.5 bg-[var(--danger)] text-white text-xs font-semibold cursor-pointer"
+                  style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   Confirm Reset
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="px-2 py-1.5 text-xs text-slate-500"
+                  className="px-2 py-1.5 text-xs text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
                 >
                   Cancel
                 </button>

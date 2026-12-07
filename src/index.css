@@ -2,41 +2,189 @@
 
 @custom-variant dark (&:is(.dark, .dark *));
 
+/* =========================================================================
+   PyCraft — Blueprint Desk
+   Cool drafting-table studio: mist paper, graphite ink, solid indigo accent.
+   One identity, light + dark modes. No cream/terracotta, no purple glow.
+   ========================================================================= */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eef1f4;
+  --bg-subtle: #e4e9ef;
+  --surface: #f7f9fb;
+  --surface-hover: #eef2f6;
+  --border: #d5dde6;
+  --border-strong: #b0bccb;
+
+  --ink: #1a1f26;
+  --ink-secondary: #3d4654;
+  --ink-muted: #6b7687;
+
+  --accent: #2f5bff;
+  --accent-hover: #2448d6;
+  --accent-soft: rgba(47, 91, 255, 0.09);
+  --accent-border: rgba(47, 91, 255, 0.28);
+  --accent-ink: #f7f9fb;
+
+  --run: #0f766e;
+  --run-hover: #0c5f59;
+  --run-soft: rgba(15, 118, 110, 0.1);
+  --run-border: rgba(15, 118, 110, 0.28);
+  --run-ink: #f7f9fb;
+
+  --trace: #c97816;
+  --trace-soft: rgba(201, 120, 22, 0.11);
+  --trace-border: rgba(201, 120, 22, 0.32);
+  --trace-ink: #f7f9fb;
+
+  --danger: #c0392b;
+  --danger-soft: rgba(192, 57, 43, 0.09);
+  --danger-border: rgba(192, 57, 43, 0.28);
+
+  --code-bg: #1a1f26;
+  --code-header: #14181e;
+  --code-fg: #e8ecf1;
+  --code-muted: #8b95a5;
+  --code-border: #2a323e;
+
+  --inline-code-bg: #e4e9ef;
+  --inline-code-fg: #2448d6;
+
+  --track-1: #2f5bff;
+  --track-2: #5b4fcf;
+  --track-3: #0f766e;
+  --track-4: #c97816;
+
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-subtle: 0 1px 2px rgba(26, 31, 38, 0.05);
+  --shadow-popover: 0 14px 34px rgba(26, 31, 38, 0.12);
+  --scrollbar-thumb: rgba(107, 118, 135, 0.32);
+  --scrollbar-thumb-hover: rgba(107, 118, 135, 0.55);
+
+  --trace-line-bg: rgba(201, 120, 22, 0.16);
+  --trace-line-bar: #c97816;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #14171c;
+  --bg-subtle: #1a1e25;
+  --surface: #1c2128;
+  --surface-hover: #252b35;
+  --border: #2c3440;
+  --border-strong: #3f4a5a;
+
+  --ink: #e8ecf1;
+  --ink-secondary: #b5becb;
+  --ink-muted: #7e8898;
+
+  --accent: #6b8cff;
+  --accent-hover: #89a3ff;
+  --accent-soft: rgba(107, 140, 255, 0.14);
+  --accent-border: rgba(107, 140, 255, 0.34);
+  --accent-ink: #10131a;
+
+  --run: #3dcfb5;
+  --run-hover: #58dbc3;
+  --run-soft: rgba(61, 207, 181, 0.13);
+  --run-border: rgba(61, 207, 181, 0.34);
+  --run-ink: #0a1614;
+
+  --trace: #e0a04a;
+  --trace-soft: rgba(224, 160, 74, 0.13);
+  --trace-border: rgba(224, 160, 74, 0.34);
+  --trace-ink: #1a140a;
+
+  --danger: #e07070;
+  --danger-soft: rgba(224, 112, 112, 0.13);
+  --danger-border: rgba(224, 112, 112, 0.34);
+
+  --code-bg: #0e1116;
+  --code-header: #151920;
+  --code-fg: #e8ecf1;
+  --code-muted: #6e7888;
+  --code-border: #252b35;
+
+  --inline-code-bg: #252b35;
+  --inline-code-fg: #89a3ff;
+
+  --track-1: #6b8cff;
+  --track-2: #9b8cff;
+  --track-3: #3dcfb5;
+  --track-4: #e0a04a;
+
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --scrollbar-thumb: rgba(126, 136, 152, 0.3);
+  --scrollbar-thumb-hover: rgba(126, 136, 152, 0.52);
+
+  --trace-line-bg: rgba(224, 160, 74, 0.2);
+  --trace-line-bar: #e0a04a;
+}
+
 @layer base {
   html,
   body,
   #root {
     height: 100%;
-    font-family:
-      'Inter',
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
   }
 
   code,
   pre,
+  kbd,
   .font-mono {
-    font-family:
-      'JetBrains Mono',
-      'Fira Code',
-      ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      Monaco,
-      Consolas,
-      monospace;
+    font-family: var(--font-mono);
   }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Soft blueprint / graph-paper canvas */
+.studio-canvas {
+  background-image:
+    linear-gradient(to right, rgba(47, 91, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 91, 255, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+[data-theme='dark'] .studio-canvas {
+  background-image:
+    linear-gradient(to right, rgba(107, 140, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(107, 140, 255, 0.045) 1px, transparent 1px);
 }
 
 /* Custom subtle scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -49,19 +197,25 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(100, 116, 139, 0.35);
+  background-color: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(100, 116, 139, 0.55);
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 /* CodeMirror editor styling and trace-line highlight */
 .cm-editor {
   height: 100%;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.65;
+  font-family: var(--font-mono);
+}
+
+.cm-editor .cm-content,
+.cm-editor .cm-gutter {
+  font-family: var(--font-mono);
 }
 
 .cm-editor.cm-focused {
@@ -73,18 +227,13 @@
 }
 
 .cm-trace-active-line {
-  background-color: rgba(245, 158, 11, 0.22) !important;
-  box-shadow: inset 3px 0 0 #f59e0b;
-}
-
-.dark .cm-trace-active-line {
-  background-color: rgba(245, 158, 11, 0.24) !important;
-  box-shadow: inset 3px 0 0 #fbbf24;
+  background-color: var(--trace-line-bg) !important;
+  box-shadow: inset 3px 0 0 var(--trace-line-bar);
 }
 
 .cm-trace-gutter-marker {
-  color: #f59e0b;
+  color: var(--trace-line-bar);
   font-weight: 700;
   padding-right: 2px;
-  font-size: 12px;
+  font-size: 11px;
 }

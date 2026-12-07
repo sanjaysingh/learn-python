@@ -76,12 +76,20 @@ export function SplitPane({
         role="separator"
         aria-orientation={isHorizontal ? 'vertical' : 'horizontal'}
         onPointerDown={handlePointerDown}
-        className={`shrink-0 transition-colors select-none ${
-          isHorizontal
-            ? 'w-1.5 cursor-col-resize hover:bg-blue-500/60'
-            : 'h-1.5 cursor-row-resize hover:bg-blue-500/60'
-        } ${dragging ? 'bg-blue-500' : 'bg-slate-200 dark:bg-slate-800'}`}
-      />
+        className={`shrink-0 transition-colors select-none relative group ${
+          isHorizontal ? 'w-[5px] cursor-col-resize' : 'h-[5px] cursor-row-resize'
+        }`}
+        style={{
+          backgroundColor: dragging ? 'var(--accent)' : 'var(--border)',
+        }}
+      >
+        <div
+          className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity ${
+            dragging ? 'opacity-100' : ''
+          }`}
+          style={{ backgroundColor: 'var(--accent)' }}
+        />
+      </div>
 
       <div className="flex-1 overflow-hidden min-w-0 min-h-0">{second}</div>
     </div>
