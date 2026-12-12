@@ -8,7 +8,7 @@ export const FOUNDATIONS_LESSONS: Lesson[] = [
     title: 'First Steps: print(), Variables & Math',
     subtitle: 'Display output, store values in variables, and do arithmetic with Python.',
     projectTitle: 'Trip & Temperature Calculator',
-    estimatedMinutes: 15,
+    estimatedMinutes: 20,
     tags: ['print()', 'variables', 'int', 'float', 'math'],
     featuredTab: 'console',
     sections: [
@@ -19,24 +19,32 @@ export const FOUNDATIONS_LESSONS: Lesson[] = [
           'Text must be wrapped in quotes (`"..."` or `\'...\'`). Numbers are written without quotes so Python knows it can do math with them. Lines starting with `#` are comments — notes for humans that Python ignores.',
         ],
         example: {
-          title: 'Your First Python Lines',
-          description: 'Click Try It to print plain text, numbers, and simple arithmetic.',
+          title: 'Say Hello',
+          description: 'Print two lines of text and watch them appear in the Console.',
           code: `# Lines starting with # are comments
 print("Hello, Python!")
-print("2 + 3 =", 2 + 3)
-print("Total minutes in 3 hours:", 3 * 60)`,
+print("My first program is running.")`,
         },
+        examples: [
+          {
+            title: 'Print a Number and a Sum',
+            description: 'Numbers have no quotes. Python can add or multiply them right inside print().',
+            code: `print(7)
+print(2 + 3)
+print("Minutes in 2 hours:", 2 * 60)`,
+          },
+        ],
       },
       {
-        heading: 'Storing Values in Variables & Doing Math',
+        heading: 'Storing a Value, Then Calculating with It',
         paragraphs: [
-          'A variable is a labeled box that holds a value so you can reuse it later. Create one with `=`, like `distance_km = 120`. You can store whole numbers (`int`), decimals (`float`), or text (`str`).',
-          'Python supports standard math operators: `+` (add), `-` (subtract), `*` (multiply), `/` (divide), `//` (whole-number floor division), `%` (remainder), and `**` (exponent). Use `round(number, 2)` to round decimals cleanly.',
+          'A variable is a labeled box that holds a value so you can reuse it. Create one with `=`, like `laps = 4`. The name goes on the left and the value on the right. Print a variable by writing its name **without** quotes — quotes would print the name itself.',
+          'After a number is stored, calculate with it and save the answer in a new variable. Operators: `+` add, `-` subtract, `*` multiply, `/` divide, `//` drop the decimal, `%` remainder, `**` exponent. `round(number, 2)` keeps two digits after the decimal.',
         ],
         bullets: [
-          '`int`: whole numbers like `42` or `-7`',
-          '`float`: decimal numbers like `98.6` or `22.5`',
           '`str`: text inside quotes like `"Maya"`',
+          '`int`: whole numbers like `42` or `4`',
+          '`float`: decimal numbers like `1.5` or `22.5`',
           '`/` always gives a decimal (`7 / 2` is `3.5`), while `//` drops the decimal (`7 // 2` is `3`)',
         ],
         callout: {
@@ -45,16 +53,31 @@ print("Total minutes in 3 hours:", 3 * 60)`,
           body: 'Use lowercase letters with underscores (`total_km`, `unit_price`). Variable names cannot contain spaces or start with a digit.',
         },
         example: {
-          title: 'Variables & Arithmetic Together',
-          description: 'Store measurements in variables and calculate a trip summary.',
+          title: 'Store Values and Multiply',
+          description: 'Give a runner a name and a lap length, then multiply to get the total distance.',
           code: `runner_name = "Maya"
 lap_km = 1.5
 laps = 4
-
 total_km = lap_km * laps
+
 print("Runner:", runner_name)
 print("Total distance (km):", total_km)`,
         },
+        examples: [
+          {
+            title: 'Divide, Then a Short Formula',
+            description:
+              'Turn minutes into hours with `/`, then convert 18 C with the same style of formula the challenge uses — different numbers, so you still get to write it yourself.',
+            code: `minutes = 90
+hours = minutes / 60
+print("Hours:", hours)
+
+celsius = 18
+# * 9 / 5 scales the gap; + 32 moves freezing from 0 to 32
+fahrenheit = round(celsius * 9 / 5 + 32, 2)
+print("18 C in Fahrenheit:", fahrenheit)`,
+          },
+        ],
       },
     ],
     challenge: {
@@ -123,20 +146,37 @@ assert "72.5" in __stdout__, "Print fahrenheit (72.5) to the Console"`,
     title: 'Strings, f-Strings & User Input',
     subtitle: 'Clean up text, format crisp messages with f-strings, and read live input.',
     projectTitle: 'Interactive Score Report',
-    estimatedMinutes: 15,
+    estimatedMinutes: 20,
     tags: ['str', 'f-strings', 'input()', 'int()', 'float()'],
     featuredTab: 'console',
     sections: [
       {
-        heading: 'Working with Text & f-Strings',
+        heading: 'Cleaning Text, Then Dropping It into a Sentence',
         paragraphs: [
-          'Strings come with handy built-in methods like `.strip()` (removes extra spaces at the edges), `.lower()`, and `.upper()`.',
-          'To insert variables directly inside a sentence, put the letter `f` right before the opening quote — called an **f-string** — and place variable names inside curly braces `{ }`. Adding `:.1f` inside the braces formats a decimal to 1 digit after the dot.',
+          'Strings come with handy built-in methods. `.strip()` removes extra spaces at the edges, `.lower()` and `.upper()` change case, and `.title()` capitalizes each word. Try the first example before worrying about sentences.',
+          'To insert variables inside a sentence, put the letter `f` right before the opening quote — an **f-string** — and place names inside curly braces `{ }`. Adding `:.1f` inside the braces keeps 1 digit after the decimal.',
         ],
         example: {
-          title: 'Formatting Text Clearly with f-Strings',
-          description: 'See how f-strings replace messy string gluing and round decimals neatly.',
+          title: 'Strip Spaces and Fix Capitalization',
+          description: 'Clean a messy name with .strip() and .title(), then print the before and after.',
           code: `raw_name = "  maya  "
+print("Raw:  ", raw_name)
+print("Strip:", raw_name.strip())
+print("Title:", raw_name.strip().title())`,
+        },
+        examples: [
+          {
+            title: 'Insert a Name with an f-String',
+            description: 'The f before the quote lets {name} and {points:.1f} fill in at runtime.',
+            code: `name = "Maya"
+points = 45.5
+print(f"Student: {name}")
+print(f"Points: {points:.1f}")`,
+          },
+          {
+            title: 'Build a One-Line Score',
+            description: 'Combine a cleaned name, a division, and :.1f into one result line.',
+            code: `raw_name = "  maya  "
 clean_name = raw_name.strip().title()
 score = 45
 total = 50
@@ -144,13 +184,14 @@ percent = (score / total) * 100
 
 print(f"Student: {clean_name}")
 print(f"Result: {score}/{total} ({percent:.1f}%)")`,
-        },
+          },
+        ],
       },
       {
         heading: 'Reading User Input & Converting Types',
         paragraphs: [
-          'The `input()` function reads a line of text typed by a user. Because `input()` **always** returns text (`str`), you must convert numeric input with `int(...)` or `float(...)` before doing math.',
-          'In PyCraft, supply input lines ahead of time in the **Program Inputs (stdin)** box inside the Console tab (one value per line).',
+          'The `input()` function reads one line of text. It **always** returns text (`str`), even when the person typed digits. Convert with `int(...)` for whole numbers or `float(...)` before you do math.',
+          'In PyCraft, those lines are already filled in under **Program Inputs (stdin)** in the Console tab — one value per line. The first example reads a name only. The second reads a number and converts it.',
         ],
         callout: {
           kind: 'pitfall',
@@ -158,14 +199,24 @@ print(f"Result: {score}/{total} ({percent:.1f}%)")`,
           body: 'Adding two strings joins them side-by-side (`"10" + "5"` gives `"105"`). Convert with `int("10") + int("5")` or `float(...)` to get `15`.',
         },
         example: {
-          title: 'Interactive Temperature Converter',
-          description: 'Reads a Celsius temperature from Program Inputs (stdin).',
-          stdin: '25',
-          code: `raw_c = input("Enter Celsius: ")
-celsius = float(raw_c)
-fahrenheit = celsius * 9 / 5 + 32
-print(f"{celsius:.1f} C = {fahrenheit:.1f} F")`,
+          title: 'Read a Name',
+          description: 'Program Inputs already contains a name with extra spaces. strip() and title() clean it.',
+          stdin: '  alex  ',
+          code: `raw_name = input("Name: ")
+name = raw_name.strip().title()
+print(f"Hello, {name}")`,
         },
+        examples: [
+          {
+            title: 'Read a Number and Add to It',
+            description: 'input() still returns text. float() turns "40" into a number you can add to.',
+            stdin: '40',
+            code: `raw_points = input("Points: ")
+points = float(raw_points)
+print("As a number:", points)
+print("Plus five:", points + 5)`,
+          },
+        ],
       },
     ],
     challenge: {
@@ -235,20 +286,19 @@ assert env.get("report") == "Sam: 18/20 (90.0%)", f"Got {env.get('report')!r}"`,
     title: 'Decisions: Booleans & if / elif / else',
     subtitle: 'Make programs choose different paths using comparisons, boolean logic, and indentation.',
     projectTitle: 'Smart Cinema Ticket Pricer',
-    estimatedMinutes: 20,
+    estimatedMinutes: 25,
     tags: ['bool', 'if/elif/else', 'comparisons', 'indentation'],
     featuredTab: 'console',
     sections: [
       {
-        heading: 'Comparisons, Booleans & Indentation',
+        heading: 'Comparisons Produce True or False',
         paragraphs: [
-          'A boolean value is either `True` or `False`. Comparing two values produces a boolean: `age < 12` evaluates to `True` or `False`. You can combine conditions with `and`, `or`, and `not`.',
-          'Python uses **indentation** (4 leading spaces) to show which lines belong inside an `if`, `elif`, or `else` block. Every header line ends with a colon `:`.',
+          'A boolean value is either `True` or `False`. Comparing two values produces a boolean: `age < 12` is `True` or `False`. You can combine conditions with `and`, `or`, and `not`.',
+          'Print a comparison by itself before you branch on it. That makes the next examples easier to follow.',
         ],
         bullets: [
           'Comparisons: `==` (equals), `!=` (not equals), `<`, `<=`, `>`, `>=`',
           '`and`: both sides must be `True`; `or`: at least one side must be `True`; `not`: flips `True`/`False`',
-          'Python checks `if` -> `elif` -> `else` from top to bottom and runs only the **first** matching branch',
         ],
         callout: {
           kind: 'pitfall',
@@ -256,10 +306,38 @@ assert env.get("report") == "Sam: 18/20 (90.0%)", f"Got {env.get('report')!r}"`,
           body: 'A single `=` assigns a value to a variable (`age = 15`). Double `==` compares two values (`age == 15`).',
         },
         example: {
-          title: 'Air Quality Classifier with if / elif / else',
-          description: 'Reads an AQI reading from Program Inputs and classifies it.',
-          stdin: '78',
-          code: `aqi = int(input("Enter AQI: "))
+          title: 'Print a Few Comparisons',
+          description: 'Each print shows True or False. Change age and Try It again.',
+          code: `age = 15
+print("Under 12?", age < 12)
+print("Teen or older?", age >= 13)
+print("Exactly 15?", age == 15)
+print("Child or senior?", age < 12 or age >= 65)`,
+        },
+      },
+      {
+        heading: 'Choosing One Path with if / elif / else',
+        paragraphs: [
+          'Python uses **indentation** (4 leading spaces) to show which lines belong inside an `if`, `elif`, or `else` block. Every header line ends with a colon `:`.',
+          'Python checks `if`, then each `elif`, then `else` from top to bottom and runs only the **first** matching branch. Start with two branches. Add `elif` when you need more than two.',
+        ],
+        example: {
+          title: 'Two Branches: Minor or Adult',
+          description: 'One if and one else. Only one label is chosen.',
+          code: `age = 15
+
+if age < 18:
+    label = "Minor"
+else:
+    label = "Adult"
+
+print(age, "->", label)`,
+        },
+        examples: [
+          {
+            title: 'Several Branches with elif',
+            description: 'Change aqi to 30, 78, 120, or 180 and Try It again to land in a different branch.',
+            code: `aqi = 78
 
 if aqi < 0:
     status = "Invalid"
@@ -272,14 +350,31 @@ elif aqi <= 150:
 else:
     status = "Unhealthy"
 
-print(f"AQI {aqi} -> {status}")`,
-        },
+print("AQI", aqi, "->", status)`,
+          },
+        ],
       },
       {
         heading: 'Independent Checks vs. Mutually Exclusive Branches',
         paragraphs: [
-          'Use `if / elif / else` when only **one** option can apply (like a person’s age bracket). Use separate `if` statements when multiple rules can stack on top of each other (like a matinee discount **and** a member discount).',
+          'Use `if / elif / else` when only **one** option can apply (like an age bracket or an air-quality band). Use separate `if` statements when more than one rule can apply at the same time (a matinee discount **and** a member discount).',
+          'Each separate `if` is checked on its own. The second one still runs even when the first one already changed `price`.',
         ],
+        example: {
+          title: 'Two Discounts That Can Both Apply',
+          description: 'These flags are independent. Try flipping one of them to False and run again.',
+          code: `price = 20.0
+is_matinee = True
+is_member = True
+
+if is_matinee:
+    price = price - 2.5
+
+if is_member:
+    price = price * 0.85
+
+print("Price:", round(price, 2))`,
+        },
       },
     ],
     challenge: {
@@ -367,38 +462,69 @@ assert _run_with_inputs(["12", "yes", "yes"])["final_price"] == round((14.0 - 2.
     title: 'Repeating Work: for & while Loops',
     subtitle: 'Automate repetition with range(), accumulators, and while loops — and watch every step live.',
     projectTitle: 'Compound Interest Growth Simulator',
-    estimatedMinutes: 20,
+    estimatedMinutes: 25,
     tags: ['for', 'while', 'range()', 'accumulators', 'break'],
     featuredTab: 'visualizer',
     sections: [
       {
         heading: 'Counting Loops with for & range()',
         paragraphs: [
-          'When you want to repeat a block a known number of times, use a `for` loop with `range()`. For example, `range(1, 6)` produces the numbers `1, 2, 3, 4, 5` (it stops right before the second number).',
-          'A common pattern is an **accumulator**: a variable initialized before the loop that gets updated on every iteration. Click **Step Trace** on the example below to watch `balance` grow year by year!',
+          'When you want to repeat a block a known number of times, use a `for` loop with `range()`. `range(1, 6)` produces `1, 2, 3, 4, 5` — it stops right before the second number. The first example only prints those numbers.',
+          'An **accumulator** is a variable you set before the loop and update on every pass. The second example adds numbers into `total`. The third uses the same pattern so a balance can grow. Click **Step Trace** on that one to watch `balance` change year by year.',
         ],
         example: {
-          title: 'Watch Compound Interest Grow Step-by-Step',
-          description: 'Load this snippet and click Step Trace to inspect each loop iteration.',
-          code: `balance = 1000.0
+          title: 'Print Each Number from range()',
+          description: 'The loop body runs once per number. Nothing is stored yet.',
+          code: `for n in range(1, 6):
+    print(n)`,
+        },
+        examples: [
+          {
+            title: 'Add Numbers into a Total',
+            description: 'total starts at 0 outside the loop and grows by n on each pass.',
+            code: `total = 0
+for n in range(1, 6):
+    total = total + n
+    print("After", n, "total is", total)
+
+print("Sum:", total)`,
+          },
+          {
+            title: 'Watch Compound Interest Grow Step-by-Step',
+            description: 'Same accumulator idea: balance is updated inside the loop. Click Step Trace to inspect each year.',
+            code: `balance = 1000.0
 rate = 0.06
 
 for year in range(1, 6):
     interest = balance * rate
     balance = round(balance + interest, 2)
     print(f"Year {year}: \${balance:.2f}")`,
-        },
+          },
+        ],
       },
       {
         heading: 'Repeating Until a Goal with while',
         paragraphs: [
-          'Use a `while` loop when you do not know in advance how many repetitions it will take — such as counting how many years it takes for savings to double.',
-          'Each pass of the `while` loop checks its condition again and stops as soon as the condition becomes `False`.',
+          'Use a `while` loop when you do not know in advance how many repetitions it will take. The loop checks its condition before every pass and stops as soon as that condition is `False`.',
+          'The example below adds 10 until the amount reaches 80 and counts the steps. The challenge uses the same shape — check, update, count — with multiplication instead of adding 10.',
         ],
         callout: {
           kind: 'pitfall',
           title: 'Avoiding Infinite Loops',
           body: 'Make sure something inside your `while` loop moves closer to stopping. If you accidentally write an endless loop, click the red Stop button in the toolbar to reset safely.',
+        },
+        example: {
+          title: 'Count Steps Until a Goal',
+          description: 'amount starts at 50 and climbs by 10. The loop stops once it is no longer below 80.',
+          code: `amount = 50.0
+steps = 0
+
+while amount < 80.0:
+    amount = amount + 10
+    steps = steps + 1
+    print("Step", steps, "amount", amount)
+
+print("Steps:", steps)`,
         },
       },
     ],
@@ -488,7 +614,7 @@ print("Years to double at 7%:", years_to_double)
         heading: 'Why Functions? Packaging Code with def',
         paragraphs: [
           'In Lessons 1–4, every time we wanted to run a formula on a new value, we had to re-run the whole script. A **function** lets you name a reusable recipe once with `def`, give it inputs called **parameters**, and hand back a result with `return`.',
-          'Notice the key difference between `print()` and `return`: `print()` shows text to a human on the screen, whereas `return` sends a value back to your program so another line of code can store or test it.',
+          'Notice the key difference between `print()` and `return`: `print()` shows text to a human on the screen, whereas `return` sends a value back to your program so another line of code can store or test it. Try the one-line `double` example first. The next example calls one function from another — use **Step Trace** there to watch the call stack.',
         ],
         bullets: [
           'Define a function: `def function_name(param1, param2):` followed by an indented body',
@@ -496,9 +622,19 @@ print("Years to double at 7%:", years_to_double)
           'Default parameters make arguments optional: `def greet(name, excited=False):`',
         ],
         example: {
-          title: 'Watch the Call Stack in Step Trace',
-          description: 'Click Step Trace to watch frames appear and disappear when functions run.',
-          code: `def celsius_to_fahrenheit(c):
+          title: 'One Function, One Return',
+          description: 'double takes a number, hands a result back with return, and print shows it.',
+          code: `def double(n):
+    return n * 2
+
+print(double(4))
+print(double(10))`,
+        },
+        examples: [
+          {
+            title: 'Watch the Call Stack in Step Trace',
+            description: 'One function calls another. Click Step Trace to watch frames appear and disappear.',
+            code: `def celsius_to_fahrenheit(c):
     f = c * 9 / 5 + 32
     return round(f, 2)
 
@@ -515,7 +651,8 @@ def describe_temp(c):
 print(describe_temp(0))
 print(describe_temp(22))
 print(describe_temp(35))`,
-        },
+          },
+        ],
       },
       {
         heading: 'Local Scope',
@@ -640,6 +777,20 @@ assert years_to_goal(1500, 0.05, 1000) == 0`,
           'Slicing extracts a sublist: `items[:3]` takes the first 3 items',
           '`for i, item in enumerate(items, start=1):` gives both position and value',
         ],
+        example: {
+          title: 'Make a List, Then Read and Grow It',
+          description: 'Indexes start at 0. append adds to the end, and the loop visits every score.',
+          code: `scores = [88, 92, 75]
+print("First:", scores[0])
+print("Last:", scores[-1])
+
+scores.append(81)
+print("After append:", scores)
+print("How many:", len(scores))
+
+for score in scores:
+    print("Score:", score)`,
+        },
       },
       {
         heading: 'References & Aliasing in Memory',
@@ -753,13 +904,28 @@ assert passing_scores([], threshold=50) == []`,
       {
         heading: 'Key-Value Lookups with Dictionaries & Uniqueness with Sets',
         paragraphs: [
-          'A **dictionary** (`dict`) maps unique keys to values, like `scores = {"Maya": 92, "Liam": 98}`. Looking up a key in a dict is near-instant regardless of size. Use `scores.get(name, 0)` when a key might not exist yet — this pattern makes counting effortless.',
-          'A **set** (`{"python", "sql"}`) stores unique values with duplicates automatically removed. Converting a list with `set(words)` tells you how many unique words appeared.',
+          'A **dictionary** (`dict`) maps unique keys to values, like `scores = {"Maya": 92, "Liam": 98}`. Looking up a key in a dict is near-instant regardless of size. Use `scores.get(name, 0)` when a key might not exist yet — the first example shows a plain lookup, then `.get()`. The second example uses that default to count.',
+          'A **set** (`{"python", "sql"}`) stores unique values with duplicates automatically removed. Converting a list with `set(words)` tells you how many unique words appeared. That shows up at the end of the first example, before the counting loop.',
         ],
         example: {
-          title: 'Counting Items with .get()',
-          description: 'See how a dictionary counts word occurrences cleanly in one pass.',
-          code: `votes = ["pizza", "tacos", "pizza", "ramen", "pizza", "tacos"]
+          title: 'Look Up a Key, Then Drop Duplicates',
+          description: 'scores["Maya"] reads a key. .get() supplies 0 when the key is missing. set() keeps each choice once.',
+          code: `scores = {"Maya": 92, "Liam": 98}
+print("Maya:", scores["Maya"])
+
+scores["Ava"] = 85
+print("Ava:", scores.get("Ava", 0))
+print("Noah:", scores.get("Noah", 0))
+
+choices = ["python", "sql", "python", "sql", "go"]
+print("Unique:", set(choices))
+print("How many unique:", len(set(choices)))`,
+        },
+        examples: [
+          {
+            title: 'Counting Items with .get()',
+            description: 'See how a dictionary counts word occurrences cleanly in one pass.',
+            code: `votes = ["pizza", "tacos", "pizza", "ramen", "pizza", "tacos"]
 counts = {}
 
 for food in votes:
@@ -767,7 +933,8 @@ for food in votes:
 
 print("Counts:", counts)
 print("Unique choices:", len(set(votes)))`,
-        },
+          },
+        ],
       },
       {
         heading: 'Sorting Dictionary Entries with a Key Function',

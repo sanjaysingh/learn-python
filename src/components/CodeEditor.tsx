@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { WrapText } from 'lucide-react';
 import {
   autocompletion,
   closeBrackets,
@@ -20,6 +21,7 @@ import {
   keymap,
   lineNumbers,
 } from '@codemirror/view';
+import { useAppStore } from '../store/useAppStore';
 import { getEditorBackground, getEditorThemeExtension } from '../themes/editorThemes';
 import type { ThemeId } from '../themes/themes';
 
@@ -85,15 +87,41 @@ interface CodeEditorProps {
   value: string;
   onChange: (value: string) => void;
   theme: ThemeId;
+  wordWrap?: boolean;
   activeLine?: number | null;
   onRun?: () => void;
   onRunTests?: () => void;
+}
+
+export function WordWrapToggle() {
+  const enabled = useAppStore((s) => s.wordWrap);
+  const toggleWordWrap = useAppStore((s) => s.toggleWordWrap);
+
+  return (
+    <button
+      type="button"
+      onClick={toggleWordWrap}
+      aria-pressed={enabled}
+      aria-label="Toggle word wrap"
+      title={enabled ? 'Word wrap on' : 'Word wrap off'}
+      data-testid="word-wrap-toggle"
+      className="p-1.5 transition-colors cursor-pointer hover:bg-[var(--surface-hover)]"
+      style={{
+        borderRadius: 'var(--radius-sm)',
+        color: enabled ? 'var(--accent)' : 'var(--ink-muted)',
+        backgroundColor: enabled ? 'var(--accent-soft)' : undefined,
+      }}
+    >
+      <WrapText className="w-3.5 h-3.5" />
+    </button>
+  );
 }
 
 export function CodeEditor({
   value,
   onChange,
   theme,
+  wordWrap = false,
   activeLine = null,
   onRun,
   onRunTests,
@@ -101,6 +129,7 @@ export function CodeEditor({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<EditorView | null>(null);
   const themeCompartmentRef = useRef(new Compartment());
+  const wrapCompartmentRef = useRef(new Compartment());
   const onChangeRef = useRef(onChange);
   const onRunRef = useRef(onRun);
   const onRunTestsRef = useRef(onRunTests);
@@ -114,6 +143,7 @@ export function CodeEditor({
     if (!container) return;
 
     const themeCompartment = themeCompartmentRef.current;
+    const wrapCompartment = wrapCompartmentRef.current;
 
     const runKeymap = keymap.of([
       {
@@ -152,6 +182,7 @@ export function CodeEditor({
         autocompletion(),
         python(),
         themeCompartment.of(getEditorThemeExtension(theme)),
+        wrapCompartment.of(wordWrap ? EditorView.lineWrapping : []),
         runKeymap,
         keymap.of([
           indentWithTab,
@@ -178,7 +209,7 @@ export function CodeEditor({
       view.destroy();
       viewRef.current = null;
     };
-    // Initial mount only; value/theme/activeLine synced in dedicated effects
+    // Initial mount only; value/theme/wordWrap/activeLine synced in dedicated effects
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -202,6 +233,16 @@ export function CodeEditor({
       effects: themeCompartmentRef.current.reconfigure(getEditorThemeExtension(theme)),
     });
   }, [theme]);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    view.dispatch({
+      effects: wrapCompartmentRef.current.reconfigure(
+        wordWrap ? EditorView.lineWrapping : [],
+      ),
+    });
+  }, [wordWrap]);
 
   // Sync Step Visualizer active line decoration + scroll into view
   useEffect(() => {

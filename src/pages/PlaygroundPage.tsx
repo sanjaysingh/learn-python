@@ -10,7 +10,7 @@ import {
   Trash2,
   Wand2,
 } from 'lucide-react';
-import { CodeEditor } from '../components/CodeEditor';
+import { CodeEditor, WordWrapToggle } from '../components/CodeEditor';
 import { OutputDrawer, type OutputTab } from '../components/OutputDrawer';
 import { SplitPane } from '../components/SplitPane';
 import { PLAYGROUND_TEMPLATES } from '../data/curriculum/templates';
@@ -26,6 +26,7 @@ import type {
 
 export function PlaygroundPage() {
   const theme = useAppStore((s) => s.theme);
+  const wordWrap = useAppStore((s) => s.wordWrap);
   const scripts = useAppStore((s) => s.playgroundScripts);
   const activeId = useAppStore((s) => s.activePlaygroundId);
   const createScript = useAppStore((s) => s.createPlaygroundScript);
@@ -304,6 +305,7 @@ export function PlaygroundPage() {
           </div>
 
           <div className="flex items-center gap-2">
+            <WordWrapToggle />
             <span className="hidden sm:inline font-mono text-xs text-[var(--ink-muted)]">
               {activeScript.name}
             </span>
@@ -345,6 +347,7 @@ export function PlaygroundPage() {
                   updateScript(activeScript.id, { code: nextCode })
                 }
                 theme={theme}
+                wordWrap={wordWrap}
                 activeLine={activeTraceLine}
                 onRun={() => void handleRun()}
               />

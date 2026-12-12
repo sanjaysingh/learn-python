@@ -21,6 +21,14 @@ describe('useAppStore', () => {
     expect(useAppStore.getState().savedCode['first-steps-variables-math']).toBeUndefined();
   });
 
+  it('toggles the editor word wrap preference', () => {
+    useAppStore.setState({ wordWrap: false });
+    useAppStore.getState().toggleWordWrap();
+    expect(useAppStore.getState().wordWrap).toBe(true);
+    useAppStore.getState().toggleWordWrap();
+    expect(useAppStore.getState().wordWrap).toBe(false);
+  });
+
   it('caps progressive hints at maxHints', () => {
     const store = useAppStore.getState();
     store.revealNextHint('loops-and-iteration', 3);
