@@ -4,6 +4,7 @@ import {
   FileCode2,
   Play,
   Plus,
+  RotateCcw,
   Sparkles,
   Square,
   Trash2,
@@ -86,6 +87,24 @@ export function PlaygroundPage() {
     setIsRunning(false);
   }, []);
 
+  const templateForScript = (scriptName: string): PlaygroundTemplate | undefined =>
+    PLAYGROUND_TEMPLATES.find(
+      (tpl) => `${tpl.id.replace(/^tpl-/, '')}.py` === scriptName,
+    );
+
+  const restoreTemplate = (tpl: PlaygroundTemplate) => {
+    const slug = `${tpl.id.replace(/^tpl-/, '')}.py`;
+    const scriptId = createScript(slug, tpl.code, tpl.stdin ?? '', {
+      reuseExisting: true,
+    });
+    updateScript(scriptId, { code: tpl.code, stdin: tpl.stdin ?? '' });
+    setWebPresets(tpl.webRequests);
+    setExecution(null);
+    setTrace(null);
+    setTraceStep(0);
+    setActiveTab(tpl.featuredTab ?? 'console');
+  };
+
   const handleLoadTemplate = (tpl: PlaygroundTemplate) => {
     const slug = `${tpl.id.replace(/^tpl-/, '')}.py`;
     createScript(slug, tpl.code, tpl.stdin ?? '', { reuseExisting: true });
@@ -94,6 +113,12 @@ export function PlaygroundPage() {
     setTrace(null);
     setTraceStep(0);
     setActiveTab(tpl.featuredTab ?? 'console');
+  };
+
+  const handleResetTemplate = () => {
+    const tpl = templateForScript(activeScript.name);
+    if (!tpl) return;
+    restoreTemplate(tpl);
   };
 
   const handleCreateCustom = (e: React.FormEvent) => {
@@ -282,6 +307,18 @@ export function PlaygroundPage() {
             <span className="hidden sm:inline font-mono text-xs text-[var(--ink-muted)]">
               {activeScript.name}
             </span>
+            {templateForScript(activeScript.name) && (
+              <button
+                type="button"
+                onClick={handleResetTemplate}
+                className="p-1.5 text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-hover)] cursor-pointer"
+                style={{ borderRadius: 'var(--radius-sm)' }}
+                title="Restore original template"
+                aria-label="Restore original template"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            )}
             <button
               type="button"
               onClick={handleDownload}
