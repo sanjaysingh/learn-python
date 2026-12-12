@@ -37,9 +37,17 @@ describe('Curriculum Integrity', () => {
   it('enforces zero-leak progression in Track 1 Foundations', () => {
     const foundations = getLessonsByTrack('foundations');
 
+    const exampleCode = (lesson: (typeof foundations)[number]) =>
+      lesson.sections
+        .flatMap((s) => [
+          ...(s.example ? [s.example.code] : []),
+          ...(s.examples ?? []).map((ex) => ex.code),
+        ])
+        .join('\n');
+
     // Lesson 1: no def, no f-strings, no input(), no loops, no type hints
     const lesson1Code = [
-      ...foundations[0].sections.map((s) => s.example?.code ?? ''),
+      exampleCode(foundations[0]),
       foundations[0].challenge.starterCode,
       foundations[0].challenge.solutionCode,
     ].join('\n');
@@ -51,7 +59,7 @@ describe('Curriculum Integrity', () => {
     // Lessons 1-4: no def functions before Lesson 5 introduces def
     for (const lesson of foundations.slice(0, 4)) {
       const allCode = [
-        ...lesson.sections.map((s) => s.example?.code ?? ''),
+        exampleCode(lesson),
         lesson.challenge.starterCode,
         lesson.challenge.solutionCode,
       ].join('\n');
@@ -61,11 +69,26 @@ describe('Curriculum Integrity', () => {
     // All of Track 1 (Lessons 1-7): no function return type annotations (->)
     for (const lesson of foundations) {
       const allCode = [
-        ...lesson.sections.map((s) => s.example?.code ?? ''),
+        exampleCode(lesson),
         lesson.challenge.starterCode,
         lesson.challenge.solutionCode,
       ].join('\n');
       expect(allCode).not.toMatch(/\)\s*->\s*/);
+    }
+  });
+
+  it('gives the first four lessons a short ramp of examples before the challenge', () => {
+    const foundations = getLessonsByTrack('foundations');
+    for (const lesson of foundations.slice(0, 4)) {
+      const examples = lesson.sections.flatMap((s) => [
+        ...(s.example ? [s.example] : []),
+        ...(s.examples ?? []),
+      ]);
+      expect(examples.length).toBeGreaterThanOrEqual(4);
+      for (const ex of examples) {
+        expect(ex.title.trim().length).toBeGreaterThan(3);
+        expect(ex.code.trim().length).toBeGreaterThan(10);
+      }
     }
   });
 

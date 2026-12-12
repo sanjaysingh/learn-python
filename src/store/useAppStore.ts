@@ -22,6 +22,7 @@ export interface PersistedBackup {
 
 interface AppState {
   theme: ThemeId;
+  wordWrap: boolean;
   completedLessons: string[];
   savedCode: Record<string, string>;
   revealedHints: Record<string, number>;
@@ -31,6 +32,7 @@ interface AppState {
 
   setTheme: (theme: ThemeId) => void;
   toggleTheme: () => void;
+  toggleWordWrap: () => void;
   markLessonCompleted: (lessonId: string) => void;
   saveLessonCode: (lessonId: string, code: string) => void;
   resetLessonCode: (lessonId: string) => void;
@@ -136,6 +138,7 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       theme: DEFAULT_THEME,
+      wordWrap: false,
       completedLessons: [],
       savedCode: {},
       revealedHints: {},
@@ -146,6 +149,7 @@ export const useAppStore = create<AppState>()(
       setTheme: (theme) => set({ theme: normalizeThemeId(theme) }),
       toggleTheme: () =>
         set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' })),
+      toggleWordWrap: () => set((state) => ({ wordWrap: !state.wordWrap })),
 
       markLessonCompleted: (lessonId) =>
         set((state) =>
@@ -307,6 +311,7 @@ export const useAppStore = create<AppState>()(
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<AppState>) };
         merged.theme = normalizeThemeId(merged.theme);
+        merged.wordWrap = merged.wordWrap === true;
         if (Array.isArray(merged.playgroundScripts)) {
           const deduped = dedupePlaygroundScripts(
             merged.playgroundScripts,

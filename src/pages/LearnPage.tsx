@@ -13,7 +13,7 @@ import {
   Square,
   X,
 } from 'lucide-react';
-import { CodeEditor } from '../components/CodeEditor';
+import { CodeEditor, WordWrapToggle } from '../components/CodeEditor';
 import { LessonPane } from '../components/LessonPane';
 import { OutputDrawer, type OutputTab } from '../components/OutputDrawer';
 import { SplitPane } from '../components/SplitPane';
@@ -33,6 +33,7 @@ export function LearnPage() {
   const lesson = getLessonById(lessonId);
 
   const theme = useAppStore((s) => s.theme);
+  const wordWrap = useAppStore((s) => s.wordWrap);
   const completedLessons = useAppStore((s) => s.completedLessons);
   const savedCode = useAppStore((s) => s.savedCode);
   const saveLessonCode = useAppStore((s) => s.saveLessonCode);
@@ -289,6 +290,7 @@ export function LearnPage() {
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
+          <WordWrapToggle />
           <button
             type="button"
             onClick={handleReset}
@@ -324,6 +326,7 @@ export function LearnPage() {
               value={code}
               onChange={handleCodeChange}
               theme={theme}
+              wordWrap={wordWrap}
               activeLine={activeTraceLine}
               onRun={handleRun}
               onRunTests={() => void handleRunTests()}
