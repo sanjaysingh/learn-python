@@ -37,7 +37,12 @@ interface AppState {
   revealNextHint: (lessonId: string, maxHints?: number) => void;
   setLastLessonId: (lessonId: string) => void;
 
-  createPlaygroundScript: (name: string, code?: string, stdin?: string) => string;
+  createPlaygroundScript: (
+    name: string,
+    code?: string,
+    stdin?: string,
+    options?: { reuseExisting?: boolean },
+  ) => string;
   updatePlaygroundScript: (id: string, patch: Partial<Pick<PlaygroundScript, 'name' | 'code' | 'stdin'>>) => void;
   deletePlaygroundScript: (id: string) => void;
   setActivePlaygroundId: (id: string) => void;
@@ -48,6 +53,62 @@ interface AppState {
 }
 
 const DEFAULT_SCRIPT_ID = 'welcome-script';
+
+function normalizeScriptName(name: string): string {
+  const trimmed = name.trim();
+  return trimmed.endsWith('.py') ? trimmed : `${trimmed || 'untitled'}.py`;
+}
+
+function uniqueScriptName(name: string, existing: PlaygroundScript[]): string {
+  const base = normalizeScriptName(name);
+  const taken = new Set(existing.map((s) => s.name.toLowerCase()));
+  if (!taken.has(base.toLowerCase())) return base;
+
+  const stem = base.replace(/\.py$/i, '');
+  let n = 2;
+  let candidate = `${stem}-${n}.py`;
+  while (taken.has(candidate.toLowerCase())) {
+    n += 1;
+    candidate = `${stem}-${n}.py`;
+  }
+  return candidate;
+}
+
+/** Keep one script per filename (latest edit wins) so template clicks cannot pile up copies. */
+function dedupePlaygroundScripts(
+  scripts: PlaygroundScript[],
+  preferredId: string | null,
+): { scripts: PlaygroundScript[]; activeId: string } {
+  const byName = new Map<string, PlaygroundScript>();
+
+  for (const script of scripts) {
+    const key = script.name.toLowerCase();
+    const current = byName.get(key);
+    if (!current) {
+      byName.set(key, script);
+      continue;
+    }
+    if (script.id === preferredId) {
+      byName.set(key, script);
+      continue;
+    }
+    if (current.id === preferredId) continue;
+    if (script.updatedAt >= current.updatedAt) {
+      byName.set(key, script);
+    }
+  }
+
+  const next = Array.from(byName.values());
+  const activeId =
+    preferredId && next.some((s) => s.id === preferredId)
+      ? preferredId
+      : (next[0]?.id ?? DEFAULT_SCRIPT_ID);
+
+  return {
+    scripts: next.length > 0 ? next : DEFAULT_PLAYGROUND_SCRIPTS,
+    activeId: next.length > 0 ? activeId : DEFAULT_SCRIPT_ID,
+  };
+}
 
 const DEFAULT_PLAYGROUND_SCRIPTS: PlaygroundScript[] = [
   {
@@ -116,12 +177,26 @@ export const useAppStore = create<AppState>()(
 
       setLastLessonId: (lessonId) => set({ lastLessonId: lessonId }),
 
-      createPlaygroundScript: (name, code = '', stdin = '') => {
+      createPlaygroundScript: (name, code = '', stdin = '', options) => {
+        const existing = get().playgroundScripts;
+        const requestedName = normalizeScriptName(name);
+
+        if (options?.reuseExisting) {
+          const match = existing.find(
+            (s) => s.name.toLowerCase() === requestedName.toLowerCase(),
+          );
+          if (match) {
+            set({ activePlaygroundId: match.id });
+            return match.id;
+          }
+        }
+
         const id = `script-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-        const cleanName = name.trim().endsWith('.py') ? name.trim() : `${name.trim() || 'untitled'}.py`;
         const nextScript: PlaygroundScript = {
           id,
-          name: cleanName,
+          name: options?.reuseExisting
+            ? requestedName
+            : uniqueScriptName(requestedName, existing),
           code,
           stdin,
           updatedAt: Date.now(),
@@ -232,6 +307,16 @@ export const useAppStore = create<AppState>()(
       merge: (persisted, current) => {
         const merged = { ...current, ...(persisted as Partial<AppState>) };
         merged.theme = normalizeThemeId(merged.theme);
+        if (Array.isArray(merged.playgroundScripts)) {
+          const deduped = dedupePlaygroundScripts(
+            merged.playgroundScripts,
+            typeof merged.activePlaygroundId === 'string'
+              ? merged.activePlaygroundId
+              : null,
+          );
+          merged.playgroundScripts = deduped.scripts;
+          merged.activePlaygroundId = deduped.activeId;
+        }
         return merged;
       },
     },

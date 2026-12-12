@@ -88,7 +88,7 @@ export function PlaygroundPage() {
 
   const handleLoadTemplate = (tpl: PlaygroundTemplate) => {
     const slug = `${tpl.id.replace(/^tpl-/, '')}.py`;
-    createScript(slug, tpl.code, tpl.stdin ?? '');
+    createScript(slug, tpl.code, tpl.stdin ?? '', { reuseExisting: true });
     setWebPresets(tpl.webRequests);
     setExecution(null);
     setTrace(null);

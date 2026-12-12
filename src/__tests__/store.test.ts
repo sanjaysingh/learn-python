@@ -64,4 +64,34 @@ describe('useAppStore', () => {
     store.deletePlaygroundScript(id);
     expect(useAppStore.getState().playgroundScripts).toHaveLength(initialCount);
   });
+
+  it('reuses an existing playground script when a starter template is loaded again', () => {
+    const store = useAppStore.getState();
+    const firstId = store.createPlaygroundScript(
+      'data-matplotlib.py',
+      'print("first")',
+      '',
+      { reuseExisting: true },
+    );
+    const secondId = store.createPlaygroundScript(
+      'data-matplotlib.py',
+      'print("second")',
+      '',
+      { reuseExisting: true },
+    );
+
+    expect(secondId).toBe(firstId);
+    expect(
+      useAppStore.getState().playgroundScripts.filter((s) => s.name === 'data-matplotlib.py'),
+    ).toHaveLength(1);
+    expect(useAppStore.getState().activePlaygroundId).toBe(firstId);
+  });
+
+  it('assigns a unique filename when creating a custom script with a taken name', () => {
+    const store = useAppStore.getState();
+    store.createPlaygroundScript('demo', 'print(1)');
+    const secondId = store.createPlaygroundScript('demo', 'print(2)');
+    const second = useAppStore.getState().playgroundScripts.find((s) => s.id === secondId);
+    expect(second?.name).toBe('demo-2.py');
+  });
 });
