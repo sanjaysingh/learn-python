@@ -51,7 +51,10 @@ print("With 8% tax:", taxed)`,
         },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'strings-comprehensions-files-1',
+
       title: 'Build a CSV Expense Report Parser',
       summary:
         'Read expenses.csv from the workspace filesystem, aggregate spending by category, and write a clean summary report file.',
@@ -125,7 +128,60 @@ with open("test_out.txt", encoding="utf-8") as f:
 assert lines == ["Dining: $4.00", "Transit: $10.50"], f"Got {lines}"`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "strings-comprehensions-files-2",
+        title: "Filter Scores and Measure Names",
+        summary:
+          "Use a list comprehension to keep passing scores and a dict comprehension to map each name to its length.",
+        requirements: [
+          "Write `passing(scores, cutoff)` returning a new list of scores that are `>= cutoff`.",
+          "Write `name_lengths(names)` returning a dictionary mapping each name to `len(name)`.",
+          "Build both results with comprehensions.",
+        ],
+        starterCode: `def passing(scores, cutoff):
+    # Return scores that are >= cutoff
+    pass
+
+
+def name_lengths(names):
+    # Return {name: len(name)} for each name
+    pass
+
+
+print("Passing:", passing([40, 70, 55, 90], 60))
+print("Lengths:", name_lengths(["Ada", "Lin"]))
+`,
+        solutionCode: `def passing(scores, cutoff):
+    return [score for score in scores if score >= cutoff]
+
+
+def name_lengths(names):
+    return {name: len(name) for name in names}
+
+
+print("Passing:", passing([40, 70, 55, 90], 60))
+print("Lengths:", name_lengths(["Ada", "Lin"]))
+`,
+        hints: [
+          "A filtered list comprehension looks like `[score for score in scores if score >= cutoff]`.",
+          "A dict comprehension looks like `{name: len(name) for name in names}`.",
+          "Return the comprehension directly. You do not need an extra empty list.",
+        ],
+        tests: [
+        {
+          name: "passing keeps only scores at or above the cutoff",
+          testCode: `assert passing([40, 70, 55, 90], 60) == [70, 90]
+assert passing([10, 20], 60) == []`,
+        },
+        {
+          name: "name_lengths maps each name to its length",
+          testCode: `assert name_lengths(["Ada", "Lin"]) == {"Ada": 3, "Lin": 3}`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'exceptions-and-validation',
@@ -172,9 +228,26 @@ print("Valid ports:", valid_ports)`,
         paragraphs: [
           'Defining a custom exception like class ValidationError(ValueError): makes error handling self-documenting and allows callers to catch domain validation errors cleanly.',
         ],
+        example: {
+          title: 'Raise a Named Validation Error',
+          description: 'Callers can catch ValidationError without catching every ValueError in the program.',
+          code: `class ValidationError(ValueError):
+    pass
+
+def require_username(name):
+    clean = name.strip()
+    if len(clean) < 3:
+        raise ValidationError("username must be at least 3 characters")
+    return clean
+
+print(require_username("  ada"))`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'exceptions-and-validation-1',
+
       title: 'Build a Resilient Registration Validator',
       summary:
         'Define a custom ValidationError and validate registration records so invalid data is caught cleanly with clear error messages.',
@@ -276,7 +349,74 @@ assert len(batch["valid"]) == 2
 assert len(batch["errors"]) == 1`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "exceptions-and-validation-2",
+        title: "Parse an Age or Raise BadAge",
+        summary:
+          "Convert text to an age and raise a custom exception when the value is not a whole number in range.",
+        requirements: [
+          "Define `class BadAge(ValueError): pass`.",
+          "Write `parse_age(text)` returning an int from `0` through `120`.",
+          "If the text is not an integer, or the age is outside that range, raise `BadAge`.",
+        ],
+        starterCode: `class BadAge(ValueError):
+    pass
+
+
+def parse_age(text):
+    # Return an int age, or raise BadAge
+    pass
+
+
+print(parse_age(" 28 "))
+`,
+        solutionCode: `class BadAge(ValueError):
+    pass
+
+
+def parse_age(text):
+    try:
+        age = int(str(text).strip())
+    except ValueError as exc:
+        raise BadAge("Age must be a whole number") from exc
+    if age < 0 or age > 120:
+        raise BadAge("Age out of range")
+    return age
+
+
+print(parse_age(" 28 "))
+`,
+        hints: [
+          "Wrap `int(str(text).strip())` in `try / except ValueError` and raise `BadAge` from that error.",
+          "After parsing, reject ages below `0` or above `120` with another `raise BadAge(...)`.",
+          "Return the integer only after both checks succeed.",
+        ],
+        tests: [
+        {
+          name: "parse_age accepts whole numbers in range",
+          testCode: `assert parse_age(" 28 ") == 28
+assert parse_age(7) == 7`,
+        },
+        {
+          name: "parse_age raises BadAge for junk text and out-of-range ages",
+          testCode: `raised = False
+try:
+    parse_age("nope")
+except BadAge:
+    raised = True
+assert raised, "Expected BadAge for non-numeric text"
+raised_range = False
+try:
+    parse_age("130")
+except BadAge:
+    raised_range = True
+assert raised_range, "Expected BadAge for an age above 120"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'oop-and-dataclasses',
@@ -317,9 +457,30 @@ print("Same product?", laptop == Product("LP-01", "Ultrabook 14", 999.0))`,
         paragraphs: [
           'Good object methods enforce rules automatically: rejecting negative quantities, merging duplicate SKUs cleanly, and removing an item if its quantity drops to zero.',
         ],
+        example: {
+          title: 'Reject a Spend the Wallet Cannot Cover',
+          description: 'spend checks the rules before it changes balance.',
+          code: `class Wallet:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def spend(self, amount):
+        if amount <= 0:
+            raise ValueError("amount must be positive")
+        if amount > self.balance:
+            raise ValueError("not enough balance")
+        self.balance -= amount
+        return self.balance
+
+wallet = Wallet(20)
+print("After snack:", wallet.spend(4.5))`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'oop-and-dataclasses-1',
+
       title: 'Build an Inventory & Shopping Cart Engine',
       summary:
         'Design an immutable Product dataclass and a ShoppingCart class that tracks quantities, computes subtotals, and supports discount coupons.',
@@ -456,7 +617,76 @@ except KeyError:
     pass`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "oop-and-dataclasses-2",
+        title: "Guard a Timer",
+        summary:
+          "Model a timer with a dataclass and reject negative additions.",
+        requirements: [
+          "Define a `@dataclass` class `Timer` with a field `seconds: int`.",
+          "Add a method `add(self, extra)` that raises `ValueError` when `extra < 0`.",
+          "Otherwise add `extra` to `self.seconds` and return the new total.",
+        ],
+        starterCode: `from dataclasses import dataclass
+
+
+@dataclass
+class Timer:
+    seconds: int
+
+    def add(self, extra):
+        # Reject extra < 0, otherwise add it and return self.seconds
+        pass
+
+
+timer = Timer(10)
+print("After add:", timer.add(5))
+`,
+        solutionCode: `from dataclasses import dataclass
+
+
+@dataclass
+class Timer:
+    seconds: int
+
+    def add(self, extra):
+        if extra < 0:
+            raise ValueError("extra must be >= 0")
+        self.seconds += extra
+        return self.seconds
+
+
+timer = Timer(10)
+print("After add:", timer.add(5))
+`,
+        hints: [
+          "`@dataclass` builds `__init__` for you, so `Timer(10)` sets `seconds`.",
+          "The first lines of `add` should be `if extra < 0: raise ValueError(...)`.",
+          "Then `self.seconds += extra` and `return self.seconds`.",
+        ],
+        tests: [
+        {
+          name: "add increases seconds and returns the new total",
+          testCode: `timer = Timer(10)
+assert timer.add(5) == 15
+assert timer.seconds == 15`,
+        },
+        {
+          name: "add rejects a negative amount without changing seconds",
+          testCode: `timer = Timer(3)
+raised = False
+try:
+    timer.add(-1)
+except ValueError:
+    raised = True
+assert raised, "Expected ValueError"
+assert timer.seconds == 3`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'algorithms-and-recursion',
@@ -498,9 +728,26 @@ print("Index of 42:", binary_search(data, 42))`,
         paragraphs: [
           'Recursion shines on tree-like data such as file folders, JSON documents, or organization charts, where the depth is unknown ahead of time. Every recursive function needs a base case (non-recursive stop) and a recursive step that shrinks the problem.',
         ],
+        example: {
+          title: 'Sum File Sizes in a Nested Folder',
+          description: 'An integer is a file. A dictionary is a folder, and the function calls itself on each child.',
+          code: `def total_size(node):
+    if isinstance(node, int):
+        return node
+    total = 0
+    for child in node.values():
+        total += total_size(child)
+    return total
+
+tree = {"notes.txt": 120, "src": {"app.py": 400, "lib.py": 250}}
+print("Total bytes:", total_size(tree))`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'algorithms-and-recursion-1',
+
       title: 'Binary Search & Recursive File Size Explorer',
       summary:
         'Implement iterative binary search and a recursive function that sums file sizes inside an arbitrarily nested folder tree.',
@@ -584,7 +831,68 @@ assert total_size(42) == 42
 assert total_size({}) == 0`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "algorithms-and-recursion-2",
+        title: "Factorial and Nested Sums",
+        summary:
+          "Write two recursive functions: one for factorial, and one that sums integers inside nested lists.",
+        requirements: [
+          "Write `factorial(n)` returning `1` when `n <= 1`, otherwise `n * factorial(n - 1)`.",
+          "Write `sum_nested(node)` where an `int` is returned as itself and a list sums `sum_nested` of each child.",
+          "Both functions need a base case so the recursion stops.",
+        ],
+        starterCode: `def factorial(n):
+    # Base case: n <= 1 returns 1
+    pass
+
+
+def sum_nested(node):
+    # An int returns itself. A list sums its children.
+    pass
+
+
+print("5!:", factorial(5))
+print("Nested:", sum_nested([1, [2, 3], 4]))
+`,
+        solutionCode: `def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+
+def sum_nested(node):
+    if isinstance(node, int):
+        return node
+    total = 0
+    for child in node:
+        total += sum_nested(child)
+    return total
+
+
+print("5!:", factorial(5))
+print("Nested:", sum_nested([1, [2, 3], 4]))
+`,
+        hints: [
+          "The factorial base case is `if n <= 1: return 1`. The recursive step multiplies by `factorial(n - 1)`.",
+          "In `sum_nested`, `isinstance(node, int)` is the base case.",
+          "For a list, loop over the children and add `sum_nested(child)` into a total.",
+        ],
+        tests: [
+        {
+          name: "factorial handles the base case and 5!",
+          testCode: `assert factorial(1) == 1
+assert factorial(5) == 120`,
+        },
+        {
+          name: "sum_nested walks nested lists",
+          testCode: `assert sum_nested(7) == 7
+assert sum_nested([1, [2, 3], 4]) == 10`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'modern-python-patterns',
@@ -635,9 +943,30 @@ for alert in parse_events(raw):
           title: 'Preserve Metadata with @functools.wraps',
           body: 'Using @wraps(func) inside your decorator preserves the original function’s __name__ and docstring, which helps debuggers and frameworks inspect your code.',
         },
+        example: {
+          title: 'A Decorator That Uppercases the Result',
+          description: 'shout wraps greet, and @wraps keeps the name greet on the wrapper.',
+          code: `from functools import wraps
+
+def shout(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        return str(func(*args, **kwargs)).upper()
+    return wrapper
+
+@shout
+def greet(name):
+    return f"hello, {name}"
+
+print(greet("maya"))
+print("Name preserved:", greet.__name__)`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'modern-python-patterns-1',
+
       title: 'Build a Streaming Log Pipeline & Call Counter Decorator',
       summary:
         'Combine a generator function, structural pattern matching (match/case), and a custom decorator.',
@@ -743,6 +1072,73 @@ assert add(4, 5) == 9
 assert add.calls == 2`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "modern-python-patterns-2",
+        title: "Count Down and Double the Result",
+        summary:
+          "Yield a countdown with a generator, and write a decorator that doubles a function’s return value.",
+        requirements: [
+          "Write a generator `countdown(start)` that yields `start, start - 1, ... , 1`. Yield nothing when `start` is below `1`.",
+          "Write a decorator `double_result(func)` that uses `@wraps(func)` and returns `func(...) * 2`.",
+          "The wrapper must keep the original function name.",
+        ],
+        starterCode: `from functools import wraps
+
+
+def countdown(start):
+    # Yield start, start - 1, ... down to 1
+    pass
+
+
+def double_result(func):
+    # Return a wrapper that doubles func's result and keeps its name
+    pass
+
+
+print("Countdown:", list(countdown(3)))
+`,
+        solutionCode: `from functools import wraps
+
+
+def countdown(start):
+    n = start
+    while n > 0:
+        yield n
+        n -= 1
+
+
+def double_result(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs) * 2
+    return wrapper
+
+
+print("Countdown:", list(countdown(3)))
+`,
+        hints: [
+          "A generator uses `yield`. A `while n > 0` loop can `yield n` and then `n -= 1`.",
+          "Put `@wraps(func)` directly above `def wrapper`.",
+          "The wrapper returns `func(*args, **kwargs) * 2`, and `double_result` returns `wrapper`.",
+        ],
+        tests: [
+        {
+          name: "countdown yields from start down to 1",
+          testCode: `assert list(countdown(3)) == [3, 2, 1]
+assert list(countdown(0)) == []`,
+        },
+        {
+          name: "double_result doubles the return value and keeps __name__",
+          testCode: `@double_result
+def add(a, b):
+    return a + b
+assert add(2, 5) == 14
+assert add.__name__ == "add"`,
+        }
+        ],
+      }
+    ],
   },
 ];

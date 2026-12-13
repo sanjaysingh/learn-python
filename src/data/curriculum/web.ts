@@ -55,9 +55,28 @@ print("Routes registered:", app.routes_info())`,
         paragraphs: [
           'Path parameters identify a specific resource (/books/<int:book_id>), while query strings customize filtering or options (/search?q=python&limit=5). Returning a tuple like ({"error": "Missing km"}, 400) sets a custom HTTP status code.',
         ],
+        example: {
+          title: 'Read a Query String',
+          description: 'The word after ? is not part of the path. request.query reads it.',
+          code: `from miniweb import MiniApp
+
+app = MiniApp("search")
+
+@app.get("/search")
+def search(request):
+    q = request.query.get("q") or ""
+    limit = int(request.query.get("limit") or "5")
+    return {"q": q, "limit": limit}
+
+resp = app.handle("GET", "/search?q=python&limit=2")
+print(resp.status, resp.body)`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'web-http-routing-1',
+
       title: 'Build a JSON Utility API',
       summary:
         'Create a MiniApp with health, personalized greeting, and kilometer-to-miles conversion endpoints with proper HTTP status codes.',
@@ -155,7 +174,78 @@ missing = app.handle("GET", "/convert")
 assert missing.status == 400`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "web-http-routing-2",
+        title: "Build an Echo Endpoint",
+        summary:
+          "Add one route that repeats a path word, with an optional times query parameter.",
+        requirements: [
+          "Create `app = MiniApp(\"echo-api\")` with `@app.get(\"/echo/<word>\")`.",
+          "Return `{\"text\": word}` when `times` is missing. When `times` is an integer from `1` to `5`, repeat the word that many times, separated by spaces.",
+          "If `times` is not an integer, or is outside `1`–`5`, return `({\"error\": \"Invalid times\"}, 400)`.",
+        ],
+        starterCode: `from miniweb import MiniApp
+
+app = MiniApp("echo-api")
+
+
+@app.get("/echo/<word>")
+def echo(request, word):
+    # Read request.query.get("times") and return {"text": ...}
+    pass
+
+
+print("Registered routes:", app.routes_info())
+`,
+        solutionCode: `from miniweb import MiniApp
+
+app = MiniApp("echo-api")
+
+
+@app.get("/echo/<word>")
+def echo(request, word):
+    raw = request.query.get("times")
+    if raw is None:
+        times = 1
+    else:
+        try:
+            times = int(raw)
+        except ValueError:
+            return {"error": "Invalid times"}, 400
+    if times < 1 or times > 5:
+        return {"error": "Invalid times"}, 400
+    return {"text": " ".join([word] * times)}
+
+
+print("Registered routes:", app.routes_info())
+`,
+        hints: [
+          "The handler signature is `def echo(request, word):` so the path parameter arrives as `word`.",
+          "`request.query.get(\"times\")` is `None` when the query string omits it. Treat that as one repeat.",
+          "Wrap `int(raw)` in `try / except ValueError` and return `{\"error\": \"Invalid times\"}, 400` for bad or out-of-range values.",
+        ],
+        tests: [
+        {
+          name: "GET /echo/<word> repeats the word once by default",
+          testCode: `import json
+resp = app.handle("GET", "/echo/hi")
+assert resp.status == 200
+assert json.loads(resp.body)["text"] == "hi"`,
+        },
+        {
+          name: "times repeats the word and rejects bad input",
+          testCode: `import json
+ok = app.handle("GET", "/echo/hi?times=3")
+assert ok.status == 200
+assert json.loads(ok.body)["text"] == "hi hi hi"
+bad = app.handle("GET", "/echo/hi?times=no")
+assert bad.status == 400`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'web-rest-sqlite',
@@ -211,9 +301,37 @@ print("Stored rows:", rows)`,
         paragraphs: [
           'REST APIs pair HTTP verbs with resource nouns: GET /tasks lists tasks, POST /tasks creates a new task (returning 201 Created), PUT /tasks/<id>/toggle updates it, and DELETE /tasks/<id> removes it (or returns 404 if missing).',
         ],
+        example: {
+          title: 'List and Create with GET and POST',
+          description: 'GET reads the collection. POST adds one task and answers with 201.',
+          code: `from miniweb import MiniApp
+
+app = MiniApp("tasks")
+tasks = [{"id": 1, "title": "Read the lesson"}]
+
+@app.get("/tasks")
+def list_tasks():
+    return {"tasks": tasks}
+
+@app.post("/tasks")
+def create_task(request):
+    data = request.json() or {}
+    title = str(data.get("title", "")).strip()
+    if not title:
+        return {"error": "Title is required"}, 400
+    task = {"id": len(tasks) + 1, "title": title}
+    tasks.append(task)
+    return task, 201
+
+created = app.handle("POST", "/tasks", body='{"title": "Try the example"}')
+print(created.status, created.body)`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'web-rest-sqlite-1',
+
       title: 'Build a Task Manager CRUD API with SQLite',
       summary:
         'Connect MiniApp routes to a real SQLite database file (tasks.db) to list, create, toggle, and delete tasks.',
@@ -401,7 +519,97 @@ again = app.handle("DELETE", f"/tasks/{tid}")
 assert again.status == 404`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "web-rest-sqlite-2",
+        title: "Store Notes in SQLite",
+        summary:
+          "Open an in-memory notes table, insert a trimmed body, and list rows back as dictionaries.",
+        requirements: [
+          "Write `connect_notes()` returning a SQLite connection to `\":memory:\"` with a `notes` table `(id INTEGER PRIMARY KEY, body TEXT NOT NULL)` and `row_factory = sqlite3.Row`.",
+          "Write `add_note(conn, body)` that strips `body`, raises `ValueError` when it is empty, inserts it with a `?` placeholder, and returns the new id.",
+          "Write `list_notes(conn)` returning `[{\"id\": ..., \"body\": ...}, ...]` ordered by id.",
+        ],
+        starterCode: `import sqlite3
+
+
+def connect_notes():
+    # Return an in-memory connection with a notes table
+    pass
+
+
+def add_note(conn, body):
+    # Insert a stripped body and return the new id
+    pass
+
+
+def list_notes(conn):
+    # Return notes as a list of dicts ordered by id
+    pass
+
+
+conn = connect_notes()
+add_note(conn, "  hello  ")
+print(list_notes(conn))
+`,
+        solutionCode: `import sqlite3
+
+
+def connect_notes():
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.execute(
+        "CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT NOT NULL)"
+    )
+    return conn
+
+
+def add_note(conn, body):
+    clean = body.strip()
+    if not clean:
+        raise ValueError("body is required")
+    conn.execute("INSERT INTO notes (body) VALUES (?)", (clean,))
+    conn.commit()
+    return conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+
+
+def list_notes(conn):
+    rows = conn.execute("SELECT id, body FROM notes ORDER BY id").fetchall()
+    return [{"id": row["id"], "body": row["body"]} for row in rows]
+
+
+conn = connect_notes()
+add_note(conn, "  hello  ")
+print(list_notes(conn))
+`,
+        hints: [
+          "`sqlite3.connect(\":memory:\")` plus `conn.row_factory = sqlite3.Row` lets you read columns by name.",
+          "Insert with a placeholder: `conn.execute(\"INSERT INTO notes (body) VALUES (?)\", (clean,))`.",
+          "`last_insert_rowid()` is the id you just created. List rows with `ORDER BY id`.",
+        ],
+        tests: [
+        {
+          name: "add_note stores a stripped body and list_notes reads it back",
+          testCode: `conn = connect_notes()
+note_id = add_note(conn, "  hello  ")
+assert note_id == 1
+assert list_notes(conn) == [{"id": 1, "body": "hello"}]`,
+        },
+        {
+          name: "add_note rejects a blank body",
+          testCode: `conn = connect_notes()
+raised = False
+try:
+    add_note(conn, "   ")
+except ValueError:
+    raised = True
+assert raised, "Expected ValueError for a blank note"
+assert list_notes(conn) == []`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'web-html-templates-forms',
@@ -456,9 +664,32 @@ print("Safe:", safe)`,
         paragraphs: [
           'Standard HTML <form method="POST"> submissions send URL-encoded key=value pairs (like author=Maya&body=Hello+World). In miniweb, request.form() parses that body into a clean dictionary. Switch to the Web Preview tab after clicking Run to see your live rendered HTML page!',
         ],
+        example: {
+          title: 'Read a Form Body and Escape It',
+          description: 'request.form() turns author=Maya&body=Hello into a dictionary. html.escape makes the text safe to place in HTML.',
+          code: `import html
+from miniweb import MiniApp
+
+app = MiniApp("board")
+
+@app.post("/notes")
+def add_note(request):
+    data = request.form()
+    author = html.escape(str(data.get("author", "")).strip(), quote=True)
+    body = html.escape(str(data.get("body", "")).strip(), quote=True)
+    if not author or not body:
+        return "<p>Both author and body are required.</p>", 400
+    return f"<p><strong>{author}</strong>: {body}</p>", 201
+
+resp = app.handle("POST", "/notes", body="author=Maya&body=Hello")
+print(resp.status, resp.body)`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'web-html-templates-forms-1',
+
       title: 'Build a Safe Server-Rendered Notes Board',
       summary:
         'Render a styled HTML notes board and accept URL-encoded form submissions while safely escaping all user text against XSS.',
@@ -572,6 +803,62 @@ assert "<script>" not in resp.body, "Raw <script> tag found! Escape user content
 assert "&lt;script&gt;" in resp.body`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "web-html-templates-forms-2",
+        title: "Escape a Comment",
+        summary:
+          "Build one HTML paragraph from an author and a body, with both values escaped.",
+        requirements: [
+          "Write `render_comment(author, body)` using `html.escape(..., quote=True)` on the stripped author and body.",
+          "If either value is empty after stripping, return `\"<p>Both author and body are required.</p>\"`.",
+          "Otherwise return `\"<p><strong>AUTHOR</strong>: BODY</p>\"` with the escaped text.",
+        ],
+        starterCode: `import html
+
+
+def render_comment(author, body):
+    # Escape author and body, then return one HTML paragraph
+    pass
+
+
+print(render_comment("Maya", "Hello"))
+`,
+        solutionCode: `import html
+
+
+def render_comment(author, body):
+    safe_author = html.escape(author.strip(), quote=True)
+    safe_body = html.escape(body.strip(), quote=True)
+    if not safe_author or not safe_body:
+        return "<p>Both author and body are required.</p>"
+    return f"<p><strong>{safe_author}</strong>: {safe_body}</p>"
+
+
+print(render_comment("Maya", "Hello"))
+`,
+        hints: [
+          "`html.escape(text, quote=True)` turns `<` into `&lt;` and `&` into `&amp;`.",
+          "Strip both strings before escaping so a name of only spaces counts as empty.",
+          "Put the escaped pieces in the paragraph: `f\"<p><strong>{safe_author}</strong>: {safe_body}</p>\"`.",
+        ],
+        tests: [
+        {
+          name: "render_comment builds the paragraph for plain text",
+          testCode: `page = render_comment(" Maya ", "Hello")
+assert page == "<p><strong>Maya</strong>: Hello</p>"`,
+        },
+        {
+          name: "render_comment escapes markup and rejects blanks",
+          testCode: `page = render_comment("<script>", "a&b")
+assert "<script>" not in page
+assert "&lt;script&gt;" in page
+assert "a&amp;b" in page
+assert render_comment("  ", "Hello") == "<p>Both author and body are required.</p>"`,
+        }
+        ],
+      }
+    ],
   },
 ];

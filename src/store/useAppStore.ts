@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { LESSONS } from '../data/curriculum';
 import { DEFAULT_THEME, normalizeThemeId, type ThemeId } from '../themes/themes';
 
 export interface PlaygroundScript {
@@ -14,6 +15,7 @@ export interface PersistedBackup {
   version: 1;
   exportedAt: string;
   completedLessons: string[];
+  completedChallenges?: string[];
   savedCode: Record<string, string>;
   revealedHints: Record<string, number>;
   playgroundScripts: PlaygroundScript[];
@@ -24,6 +26,7 @@ interface AppState {
   theme: ThemeId;
   wordWrap: boolean;
   completedLessons: string[];
+  completedChallenges: string[];
   savedCode: Record<string, string>;
   revealedHints: Record<string, number>;
   lastLessonId: string | null;
@@ -34,6 +37,11 @@ interface AppState {
   toggleTheme: () => void;
   toggleWordWrap: () => void;
   markLessonCompleted: (lessonId: string) => void;
+  recordChallengePassed: (
+    lessonId: string,
+    challengeId: string,
+    allChallengeIds: string[],
+  ) => void;
   saveLessonCode: (lessonId: string, code: string) => void;
   resetLessonCode: (lessonId: string) => void;
   revealNextHint: (lessonId: string, maxHints?: number) => void;
@@ -140,6 +148,7 @@ export const useAppStore = create<AppState>()(
       theme: DEFAULT_THEME,
       wordWrap: false,
       completedLessons: [],
+      completedChallenges: [],
       savedCode: {},
       revealedHints: {},
       lastLessonId: null,
@@ -157,6 +166,21 @@ export const useAppStore = create<AppState>()(
             ? state
             : { completedLessons: [...state.completedLessons, lessonId] },
         ),
+
+      recordChallengePassed: (lessonId, challengeId, allChallengeIds) =>
+        set((state) => {
+          const completedChallenges = state.completedChallenges.includes(challengeId)
+            ? state.completedChallenges
+            : [...state.completedChallenges, challengeId];
+          const allDone = allChallengeIds.every((id) => completedChallenges.includes(id));
+          let completedLessons = state.completedLessons;
+          if (allDone && !completedLessons.includes(lessonId)) {
+            completedLessons = [...completedLessons, lessonId];
+          } else if (!allDone) {
+            completedLessons = completedLessons.filter((id) => id !== lessonId);
+          }
+          return { completedChallenges, completedLessons };
+        }),
 
       saveLessonCode: (lessonId, code) =>
         set((state) => ({
@@ -239,6 +263,7 @@ export const useAppStore = create<AppState>()(
           version: 1,
           exportedAt: new Date().toISOString(),
           completedLessons: s.completedLessons,
+          completedChallenges: s.completedChallenges,
           savedCode: s.savedCode,
           revealedHints: s.revealedHints,
           playgroundScripts: s.playgroundScripts,
@@ -260,6 +285,9 @@ export const useAppStore = create<AppState>()(
         const safeCompleted = data.completedLessons.filter(
           (id): id is string => typeof id === 'string',
         );
+        const safeChallenges = Array.isArray(data.completedChallenges)
+          ? data.completedChallenges.filter((id): id is string => typeof id === 'string')
+          : [];
         const safeSavedCode: Record<string, string> = {};
         if (data.savedCode && typeof data.savedCode === 'object') {
           for (const [k, v] of Object.entries(data.savedCode)) {
@@ -285,6 +313,7 @@ export const useAppStore = create<AppState>()(
 
         set({
           completedLessons: Array.from(new Set(safeCompleted)),
+          completedChallenges: Array.from(new Set(safeChallenges)),
           savedCode: safeSavedCode,
           revealedHints: safeHints,
           lastLessonId: typeof data.lastLessonId === 'string' ? data.lastLessonId : null,
@@ -299,6 +328,7 @@ export const useAppStore = create<AppState>()(
       resetAllProgress: () =>
         set({
           completedLessons: [],
+          completedChallenges: [],
           savedCode: {},
           revealedHints: {},
           lastLessonId: null,
@@ -309,9 +339,43 @@ export const useAppStore = create<AppState>()(
     {
       name: 'pycraft-storage-v1',
       merge: (persisted, current) => {
-        const merged = { ...current, ...(persisted as Partial<AppState>) };
+        const stored = (persisted ?? {}) as Partial<AppState>;
+        const merged = { ...current, ...stored };
         merged.theme = normalizeThemeId(merged.theme);
         merged.wordWrap = merged.wordWrap === true;
+        merged.savedCode = { ...(merged.savedCode ?? {}) };
+        merged.revealedHints = { ...(merged.revealedHints ?? {}) };
+        if (!Array.isArray(stored.completedChallenges)) {
+          const seeded: string[] = [];
+          const previousLessons = Array.isArray(merged.completedLessons)
+            ? merged.completedLessons
+            : [];
+          for (const lessonId of previousLessons) {
+            const first = LESSONS.find((lesson) => lesson.id === lessonId)?.challenges[0];
+            if (first) seeded.push(first.id);
+          }
+          merged.completedChallenges = seeded;
+          merged.completedLessons = previousLessons.filter((lessonId) => {
+            const lesson = LESSONS.find((item) => item.id === lessonId);
+            return Boolean(
+              lesson && lesson.challenges.every((challenge) => seeded.includes(challenge.id)),
+            );
+          });
+        }
+        for (const lesson of LESSONS) {
+          const firstId = lesson.challenges[0]?.id;
+          if (!firstId) continue;
+          const legacyCode = merged.savedCode[lesson.id];
+          if (typeof legacyCode === 'string' && merged.savedCode[firstId] === undefined) {
+            merged.savedCode[firstId] = legacyCode;
+            delete merged.savedCode[lesson.id];
+          }
+          const legacyHints = merged.revealedHints[lesson.id];
+          if (typeof legacyHints === 'number' && merged.revealedHints[firstId] === undefined) {
+            merged.revealedHints[firstId] = legacyHints;
+            delete merged.revealedHints[lesson.id];
+          }
+        }
         if (Array.isArray(merged.playgroundScripts)) {
           const deduped = dedupePlaygroundScripts(
             merged.playgroundScripts,

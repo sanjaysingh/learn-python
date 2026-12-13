@@ -19,13 +19,19 @@ describe('Curriculum Integrity', () => {
     const ids = new Set(LESSONS.map((l) => l.id));
     expect(ids.size).toBe(18);
 
+    const challengeIds = new Set<string>();
     LESSONS.forEach((lesson, idx) => {
       expect(lesson.number).toBe(idx + 1);
       expect(lesson.sections.length).toBeGreaterThan(0);
-      expect(lesson.challenge.starterCode.trim().length).toBeGreaterThan(10);
-      expect(lesson.challenge.solutionCode.trim().length).toBeGreaterThan(10);
-      expect(lesson.challenge.hints).toHaveLength(3);
-      expect(lesson.challenge.tests.length).toBeGreaterThanOrEqual(2);
+      expect(lesson.challenges.length).toBeGreaterThanOrEqual(2);
+      for (const challenge of lesson.challenges) {
+        expect(challengeIds.has(challenge.id)).toBe(false);
+        challengeIds.add(challenge.id);
+        expect(challenge.starterCode.trim().length).toBeGreaterThan(10);
+        expect(challenge.solutionCode.trim().length).toBeGreaterThan(10);
+        expect(challenge.hints).toHaveLength(3);
+        expect(challenge.tests.length).toBeGreaterThanOrEqual(2);
+      }
     });
 
     expect(getLessonsByTrack('foundations')).toHaveLength(7);
@@ -46,11 +52,14 @@ describe('Curriculum Integrity', () => {
         .join('\n');
 
     // Lesson 1: no def, no f-strings, no input(), no loops, no type hints
-    const lesson1Code = [
-      exampleCode(foundations[0]),
-      foundations[0].challenge.starterCode,
-      foundations[0].challenge.solutionCode,
-    ].join('\n');
+    const challengeCode = (lesson: (typeof foundations)[number]) =>
+      lesson.challenges
+        .flatMap((challenge) => [challenge.starterCode, challenge.solutionCode])
+        .join('\n');
+
+    const lesson1Code = [exampleCode(foundations[0]), challengeCode(foundations[0])].join(
+      '\n',
+    );
     expect(lesson1Code).not.toMatch(/\bdef\s+/);
     expect(lesson1Code).not.toMatch(/\bf["']/);
     expect(lesson1Code).not.toMatch(/\binput\(/);
@@ -58,21 +67,13 @@ describe('Curriculum Integrity', () => {
 
     // Lessons 1-4: no def functions before Lesson 5 introduces def
     for (const lesson of foundations.slice(0, 4)) {
-      const allCode = [
-        exampleCode(lesson),
-        lesson.challenge.starterCode,
-        lesson.challenge.solutionCode,
-      ].join('\n');
+      const allCode = [exampleCode(lesson), challengeCode(lesson)].join('\n');
       expect(allCode).not.toMatch(/\bdef\s+/);
     }
 
     // All of Track 1 (Lessons 1-7): no function return type annotations (->)
     for (const lesson of foundations) {
-      const allCode = [
-        exampleCode(lesson),
-        lesson.challenge.starterCode,
-        lesson.challenge.solutionCode,
-      ].join('\n');
+      const allCode = [exampleCode(lesson), challengeCode(lesson)].join('\n');
       expect(allCode).not.toMatch(/\)\s*->\s*/);
     }
   });

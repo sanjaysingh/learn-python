@@ -200,9 +200,9 @@ export function DashboardPage() {
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-[var(--ink-secondary)] truncate pr-2">
                         <span className="font-mono text-[var(--ink-muted)] mr-1.5">
-                          {pad2(track.order)}
-                        </span>
-                        {track.title}
+                          {track.order}.
+                        </span>{' '}
+                        <span>{track.title}</span>
                       </span>
                       <span className="font-mono text-[var(--ink-muted)] shrink-0">
                         {done}/{trackLessons.length}
@@ -282,14 +282,14 @@ export function DashboardPage() {
                   <div className="p-5 sm:p-6 border-b border-[var(--border)] space-y-3">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <div
-                          className="text-[11px] font-mono uppercase tracking-[0.14em] font-medium"
-                          style={{ color: colorVar }}
-                        >
-                          Track {pad2(track.order)}
-                        </div>
-                        <h3 className="font-display text-xl font-medium text-[var(--ink)] mt-0.5 tracking-tight">
-                          {track.title}
+                        <h3 className="font-display text-xl font-medium text-[var(--ink)] tracking-tight">
+                          <span
+                            className="font-mono text-sm font-normal mr-2"
+                            style={{ color: colorVar }}
+                          >
+                            {track.order}.
+                          </span>{' '}
+                          <span>{track.title}</span>
                         </h3>
                       </div>
                       <span className="font-mono text-xs px-2 py-0.5 border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] shrink-0">

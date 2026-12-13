@@ -80,7 +80,10 @@ print("18 C in Fahrenheit:", fahrenheit)`,
         ],
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'first-steps-variables-math-1',
+
       title: 'Build a Trip & Temperature Calculator',
       summary:
         'Use variables, arithmetic, and `print()` to compute travel time and convert a Celsius temperature into Fahrenheit.',
@@ -137,7 +140,61 @@ assert fahrenheit == 72.5, f"Expected 72.5, got {fahrenheit}"`,
 assert "72.5" in __stdout__, "Print fahrenheit (72.5) to the Console"`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "first-steps-variables-math-2",
+        title: "Build a Snack Receipt",
+        summary:
+          "Multiply a price by a quantity, add sales tax, and print the subtotal, tax, and total.",
+        requirements: [
+          "Keep `item_price = 3.50`, `quantity = 4`, and `tax_rate = 0.08`.",
+          "Compute `subtotal = item_price * quantity`, then `tax = round(subtotal * tax_rate, 2)`.",
+          "Compute `total = round(subtotal + tax, 2)` and print subtotal, tax, and total.",
+        ],
+        starterCode: `item_price = 3.50
+quantity = 4
+tax_rate = 0.08
+
+subtotal = 0  # Replace 0 with item_price * quantity
+tax = 0       # Replace 0 with round(subtotal * tax_rate, 2)
+total = 0     # Replace 0 with round(subtotal + tax, 2)
+
+print("Subtotal:", subtotal)
+print("Tax:", tax)
+print("Total:", total)
+`,
+        solutionCode: `item_price = 3.50
+quantity = 4
+tax_rate = 0.08
+
+subtotal = item_price * quantity
+tax = round(subtotal * tax_rate, 2)
+total = round(subtotal + tax, 2)
+
+print("Subtotal:", subtotal)
+print("Tax:", tax)
+print("Total:", total)
+`,
+        hints: [
+          "Multiply with `*` so `subtotal` becomes `14.0`.",
+          "`tax = round(subtotal * tax_rate, 2)` keeps the cents at two decimal places.",
+          "Add the pieces with `total = round(subtotal + tax, 2)`, then print all three names.",
+        ],
+        tests: [
+        {
+          name: "subtotal, tax, and total use the receipt formula",
+          testCode: `assert subtotal == 14.0, f"Expected subtotal 14.0, got {subtotal}"
+assert tax == 1.12, f"Expected tax 1.12, got {tax}"
+assert total == 15.12, f"Expected total 15.12, got {total}"`,
+        },
+        {
+          name: "The receipt prints the total",
+          testCode: `assert "15.12" in __stdout__, "Print the total (15.12) to the Console"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'strings-formatting-input',
@@ -219,7 +276,10 @@ print("Plus five:", points + 5)`,
         ],
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'strings-formatting-input-1',
+
       title: 'Build an Interactive Score Report',
       summary:
         'Read a name, earned points, and total points from `input()`, calculate the percentage, and format a clean one-line report.',
@@ -277,7 +337,50 @@ assert env.get("report") == "Jordan: 2/3 (66.7%)", f"Got {env.get('report')!r}"`
 assert env.get("report") == "Sam: 18/20 (90.0%)", f"Got {env.get('report')!r}"`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "strings-formatting-input-2",
+        title: "Clean a Name Badge",
+        summary:
+          "Strip extra spaces, fix capitalization, and build a one-line badge with an f-string.",
+        requirements: [
+          "Start from `raw_name = \"  sam rivera  \"`.",
+          "Set `name` to the stripped, title-cased version of `raw_name`.",
+          "Set `badge` to an f-string in the exact form `\"User: Sam Rivera\"` and print it.",
+        ],
+        starterCode: `raw_name = "  sam rivera  "
+
+name = raw_name  # Replace with strip() and title()
+badge = ""       # Build an f-string: f"User: {name}"
+
+print(badge)
+`,
+        solutionCode: `raw_name = "  sam rivera  "
+
+name = raw_name.strip().title()
+badge = f"User: {name}"
+
+print(badge)
+`,
+        hints: [
+          "Call `.strip()` first so the extra spaces disappear, then `.title()` so each word starts with a capital letter.",
+          "An f-string starts with `f` before the quote. Put the variable in braces: `f\"User: {name}\"`.",
+          "`print(badge)` should display `User: Sam Rivera`.",
+        ],
+        tests: [
+        {
+          name: "name is stripped and title-cased",
+          testCode: `assert name == "Sam Rivera", f"Expected 'Sam Rivera', got {name!r}"`,
+        },
+        {
+          name: "badge uses the exact f-string format",
+          testCode: `assert badge == "User: Sam Rivera", f"Expected 'User: Sam Rivera', got {badge!r}"
+assert "User: Sam Rivera" in __stdout__, "Print the badge"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'booleans-control-flow',
@@ -377,7 +480,10 @@ print("Price:", round(price, 2))`,
         },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'booleans-control-flow-1',
+
       title: 'Build a Smart Cinema Ticket Pricer',
       summary:
         'Read visitor age, matinee flag, and membership flag from `input()` and compute the exact ticket price.',
@@ -453,7 +559,58 @@ assert _run_with_inputs(["25", "no", "yes"])["final_price"] == 11.9`,
 assert _run_with_inputs(["12", "yes", "yes"])["final_price"] == round((14.0 - 2.5) * 0.85, 2)`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "booleans-control-flow-2",
+        title: "Price a Parcel",
+        summary:
+          "Choose a shipping fee from the weight, then add a fragile-item surcharge with a second check.",
+        requirements: [
+          "Keep `weight_kg = 12` and `is_fragile = True`.",
+          "If `weight_kg > 20`, set `fee = 25`. Else if `weight_kg >= 5`, set `fee = 12`. Otherwise set `fee = 6`.",
+          "If `is_fragile` is true, add `4` to `fee`, then print the fee.",
+        ],
+        starterCode: `weight_kg = 12
+is_fragile = True
+
+fee = 0
+# Choose 25, 12, or 6 from the weight, then add 4 when is_fragile is True.
+
+print("Fee:", fee)
+`,
+        solutionCode: `weight_kg = 12
+is_fragile = True
+
+if weight_kg > 20:
+    fee = 25
+elif weight_kg >= 5:
+    fee = 12
+else:
+    fee = 6
+
+if is_fragile:
+    fee = fee + 4
+
+print("Fee:", fee)
+`,
+        hints: [
+          "Use `if / elif / else` so only one weight branch runs. `12` matches `weight_kg >= 5`, so the base fee is `12`.",
+          "A second, separate `if is_fragile:` can add `4` after the weight decision.",
+          "The printed fee for this parcel is `16`.",
+        ],
+        tests: [
+        {
+          name: "A 12 kg fragile parcel costs 16",
+          testCode: `assert fee == 16, f"Expected 16, got {fee}"`,
+        },
+        {
+          name: "The fee is printed",
+          testCode: `assert "16" in __stdout__, "Print the fee (16)"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'loops-and-iteration',
@@ -528,7 +685,10 @@ print("Steps:", steps)`,
         },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'loops-and-iteration-1',
+
       title: 'Simulate Compound Growth & Doubling Time',
       summary:
         'Use a `for` loop to compute a 5-year balance and a `while` loop to discover how many years it takes to double an investment.',
@@ -597,7 +757,48 @@ print("Years to double at 7%:", years_to_double)
           testCode: `assert savings >= 2000.0, f"Expected savings >= 2000.0, got {savings}"`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "loops-and-iteration-2",
+        title: "Sum the First Squares",
+        summary:
+          "Use a for loop to add the squares of the numbers 1 through 5.",
+        requirements: [
+          "Start `total` at `0`.",
+          "Loop `for n in range(1, 6)` and add `n * n` to `total` on each pass.",
+          "Print the total. It should be `55`.",
+        ],
+        starterCode: `total = 0
+
+# Add n * n for each n in range(1, 6)
+
+print("Sum of squares:", total)
+`,
+        solutionCode: `total = 0
+
+for n in range(1, 6):
+    total = total + n * n
+
+print("Sum of squares:", total)
+`,
+        hints: [
+          "`range(1, 6)` yields `1, 2, 3, 4, 5`. The stop value is not included.",
+          "Inside the loop, update the accumulator: `total = total + n * n`.",
+          "The squares are `1 + 4 + 9 + 16 + 25`, which is `55`.",
+        ],
+        tests: [
+        {
+          name: "total is the sum of squares from 1 to 5",
+          testCode: `assert total == 55, f"Expected 55, got {total}"`,
+        },
+        {
+          name: "The sum is printed",
+          testCode: `assert "55" in __stdout__, "Print the total (55)"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'functions-and-scope',
@@ -664,9 +865,23 @@ print(describe_temp(35))`,
           title: 'What Does pass Mean?',
           body: 'You will often see `pass` in starter functions. `pass` is Python’s "do nothing" placeholder so an empty function stays valid syntax until you replace it with your own code.',
         },
+        example: {
+          title: 'A Total That Stays Inside the Function',
+          description: 'rate and total exist only while add_tax is running. The caller just receives the number that return hands back.',
+          code: `def add_tax(price):
+    rate = 0.08
+    total = price + price * rate
+    return round(total, 2)
+
+print(add_tax(10))
+print(add_tax(25))`,
+        },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'functions-and-scope-1',
+
       title: 'Build a Reusable Utility Toolkit',
       summary:
         'Turn the formulas and loops you mastered in Lessons 1–4 into clean, reusable Python functions.',
@@ -753,7 +968,66 @@ assert years_to_goal(1000, 0.10, 1210) == 2
 assert years_to_goal(1500, 0.05, 1000) == 0`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "functions-and-scope-2",
+        title: "Clamp a Number and Average a Pair",
+        summary:
+          "Write two small functions that return values instead of printing them.",
+        requirements: [
+          "Write `clamp(value, low, high)` returning `low` when `value` is below it, `high` when `value` is above it, and `value` otherwise.",
+          "Write `average(a, b)` returning `(a + b) / 2`.",
+          "Both functions must `return` a number. Printing alone does not pass.",
+        ],
+        starterCode: `def clamp(value, low, high):
+    # Return value limited to the range low..high
+    pass
+
+
+def average(a, b):
+    # Return the mean of a and b
+    pass
+
+
+print("Clamped:", clamp(15, 0, 10))
+print("Average:", average(4, 8))
+`,
+        solutionCode: `def clamp(value, low, high):
+    if value < low:
+        return low
+    if value > high:
+        return high
+    return value
+
+
+def average(a, b):
+    return (a + b) / 2
+
+
+print("Clamped:", clamp(15, 0, 10))
+print("Average:", average(4, 8))
+`,
+        hints: [
+          "Replace each `pass` with logic that ends in `return`.",
+          "In `clamp`, check `value < low` first, then `value > high`.",
+          "`average` is one line: `return (a + b) / 2`.",
+        ],
+        tests: [
+        {
+          name: "clamp keeps values inside the requested range",
+          testCode: `assert clamp(15, 0, 10) == 10
+assert clamp(-3, 0, 10) == 0
+assert clamp(4, 0, 10) == 4`,
+        },
+        {
+          name: "average returns the mean",
+          testCode: `assert average(4, 8) == 6
+assert average(1, 2) == 1.5`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'lists-tuples-aliasing',
@@ -818,7 +1092,10 @@ print("cloned:  ", cloned)`,
         },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'lists-tuples-aliasing-1',
+
       title: 'Build a Growth Schedule & Non-Mutating Score Filter',
       summary:
         'Practice building lists in loops and filtering lists cleanly without mutating the caller’s original list.',
@@ -888,7 +1165,69 @@ assert orig == snapshot, "Do not mutate the caller's original list!"`,
 assert passing_scores([], threshold=50) == []`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "lists-tuples-aliasing-2",
+        title: "Read the Ends and Copy Before Growing",
+        summary:
+          "Return the first and last items of a list, and append to a copy so the original list stays unchanged.",
+        requirements: [
+          "Write `first_and_last(items)` returning a tuple `(items[0], items[-1])`.",
+          "Write `grow_copy(items, extra)` returning a new list that is `items` plus `extra` at the end.",
+          "Do not modify the list the caller passed in.",
+        ],
+        starterCode: `def first_and_last(items):
+    # Return (first item, last item)
+    pass
+
+
+def grow_copy(items, extra):
+    # Return a NEW list with extra appended
+    pass
+
+
+print("Ends:", first_and_last([3, 8, 2]))
+original = [1, 2]
+print("Grown:", grow_copy(original, 9))
+print("Original:", original)
+`,
+        solutionCode: `def first_and_last(items):
+    return (items[0], items[-1])
+
+
+def grow_copy(items, extra):
+    cloned = items.copy()
+    cloned.append(extra)
+    return cloned
+
+
+print("Ends:", first_and_last([3, 8, 2]))
+original = [1, 2]
+print("Grown:", grow_copy(original, 9))
+print("Original:", original)
+`,
+        hints: [
+          "`items[0]` is the first value and `items[-1]` is the last. Return them together as `(items[0], items[-1])`.",
+          "Start `grow_copy` with `cloned = items.copy()` so you are not pointing at the same list.",
+          "Call `cloned.append(extra)` and `return cloned`.",
+        ],
+        tests: [
+        {
+          name: "first_and_last returns both ends",
+          testCode: `assert first_and_last([3, 8, 2]) == (3, 2)
+assert first_and_last(["a"]) == ("a", "a")`,
+        },
+        {
+          name: "grow_copy appends without mutating the original",
+          testCode: `original = [1, 2]
+grown = grow_copy(original, 9)
+assert grown == [1, 2, 9]
+assert original == [1, 2], "The caller list must stay unchanged"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'dictionaries-and-sets',
@@ -955,7 +1294,10 @@ print("Ranked:", ranked)`,
         },
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'dictionaries-and-sets-1',
+
       title: 'Build a Word Frequency & Leaderboard Engine',
       summary:
         'Combine strings, dictionaries, sets, and custom sort keys to count word frequencies and rank top scorers.',
@@ -1048,6 +1390,66 @@ assert board == copy_before, "Original dictionary should not be mutated"`,
 assert top_scorers({}, limit=3) == []`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "dictionaries-and-sets-2",
+        title: "Look Up a Key and Count Unique Words",
+        summary:
+          "Return a dictionary value when the key exists, and count distinct words with a set.",
+        requirements: [
+          "Write `lookup(table, key, fallback)` returning `table[key]` when `key` is in `table`, otherwise `fallback`.",
+          "Write `unique_count(words)` returning how many distinct values are in `words`.",
+          "Do not change the dictionary or the list you were given.",
+        ],
+        starterCode: `def lookup(table, key, fallback):
+    # Return table[key] when present, otherwise fallback
+    pass
+
+
+def unique_count(words):
+    # Return the number of distinct words
+    pass
+
+
+scores = {"maya": 95, "leo": 88}
+print("Maya:", lookup(scores, "maya", 0))
+print("Unique:", unique_count(["a", "b", "a", "c", "b"]))
+`,
+        solutionCode: `def lookup(table, key, fallback):
+    if key in table:
+        return table[key]
+    return fallback
+
+
+def unique_count(words):
+    return len(set(words))
+
+
+scores = {"maya": 95, "leo": 88}
+print("Maya:", lookup(scores, "maya", 0))
+print("Unique:", unique_count(["a", "b", "a", "c", "b"]))
+`,
+        hints: [
+          "Membership uses `in`: `if key in table:`.",
+          "When the key is missing, `return fallback` instead of indexing the dictionary.",
+          "`set(words)` drops duplicates. `len(...)` counts what remains.",
+        ],
+        tests: [
+        {
+          name: "lookup returns the stored value or the fallback",
+          testCode: `scores = {"maya": 95}
+assert lookup(scores, "maya", 0) == 95
+assert lookup(scores, "nia", 0) == 0
+assert scores == {"maya": 95}`,
+        },
+        {
+          name: "unique_count ignores repeated words",
+          testCode: `assert unique_count(["a", "b", "a", "c", "b"]) == 3
+assert unique_count([]) == 0`,
+        }
+        ],
+      }
+    ],
   },
 ];
