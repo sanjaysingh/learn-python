@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Check,
   Clock,
-  Code2,
   Database,
   Eye,
   Info,
@@ -25,7 +24,7 @@ interface LessonPaneProps {
   activeChallengeId: string | null;
   completedChallengeIds: string[];
   savedCode: Record<string, string>;
-  onLoadExample: (example: CodeExample, runImmediately?: boolean) => void;
+  onLoadExample: (example: CodeExample) => void;
   onStartChallenge: (challenge: LessonChallenge, fresh: boolean) => void;
   onLoadSolution: (challenge: LessonChallenge) => void;
 }
@@ -289,16 +288,7 @@ export function LessonPane({
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => onLoadExample(example, false)}
-                          className="px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--ink)] text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer"
-                          style={{ borderRadius: 'var(--radius-sm)' }}
-                        >
-                          <Code2 className="w-3 h-3 text-[var(--ink-muted)]" />
-                          <span>Load</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onLoadExample(example, true)}
+                          onClick={() => onLoadExample(example)}
                           className="px-2.5 py-1 text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer"
                           style={{
                             backgroundColor: 'var(--accent)',

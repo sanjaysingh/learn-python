@@ -183,20 +183,14 @@ export function LearnPage() {
     setIsRunning(false);
   }, []);
 
-  const handleLoadExample = useCallback(
-    (example: CodeExample, runImmediately = false) => {
-      setMode({ kind: 'example', title: example.title });
-      setCode(example.code);
-      if (example.stdin !== undefined) setStdin(example.stdin);
-      setTestResult(null);
-      setMobileView('ide');
-      setActiveTab((tab) => (tab === 'tests' ? 'console' : tab));
-      if (runImmediately) {
-        void runCustomCode(example.code, example.stdin ?? '');
-      }
-    },
-    [runCustomCode],
-  );
+  const handleLoadExample = useCallback((example: CodeExample) => {
+    setMode({ kind: 'example', title: example.title });
+    setCode(example.code);
+    if (example.stdin !== undefined) setStdin(example.stdin);
+    setTestResult(null);
+    setMobileView('ide');
+    setActiveTab((tab) => (tab === 'tests' ? 'console' : tab));
+  }, []);
 
   const handleStartChallenge = useCallback(
     (challenge: LessonChallenge, fresh: boolean) => {
