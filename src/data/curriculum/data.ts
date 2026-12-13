@@ -360,7 +360,10 @@ for target in ["United States", "India", "Japan", "Nigeria", "Brazil"]:
         ],
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'numpy-vectorized-computing-1',
+
       title: 'Vectorized Normalization & Monte Carlo Pi Estimator',
       summary:
         'Use NumPy vectorized operations to z-score normalize measurements and estimate Pi via a seeded Monte Carlo simulation.',
@@ -436,7 +439,76 @@ assert p1 == p2, "Same seed must produce identical result"
 assert 3.10 < p1 < 3.18, f"Expected close to pi, got {p1}"`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "numpy-vectorized-computing-2",
+        title: "Scale Values and Count Above the Mean",
+        summary:
+          "Rescale an array from 0 to 1, and count how many values sit strictly above the mean.",
+        requirements: [
+          "Write `min_max_scale(values)` returning a float array scaled so the minimum is `0` and the maximum is `1`, rounded to 4 decimals.",
+          "If every value is the same, return zeros of the same shape instead of dividing by zero.",
+          "Write `count_above_mean(values)` returning how many values are strictly greater than the array mean.",
+        ],
+        starterCode: `import numpy as np
+
+
+def min_max_scale(values):
+    # Scale values to 0..1, rounded to 4 decimals
+    pass
+
+
+def count_above_mean(values):
+    # Count values strictly greater than the mean
+    pass
+
+
+print("Scaled:", min_max_scale([10, 20, 30]))
+print("Above mean:", count_above_mean([1, 2, 3, 4]))
+`,
+        solutionCode: `import numpy as np
+
+
+def min_max_scale(values):
+    arr = np.asarray(values, dtype=float)
+    low = float(arr.min())
+    high = float(arr.max())
+    if high == low:
+        return np.zeros_like(arr)
+    return np.round((arr - low) / (high - low), 4)
+
+
+def count_above_mean(values):
+    arr = np.asarray(values, dtype=float)
+    return int((arr > arr.mean()).sum())
+
+
+print("Scaled:", min_max_scale([10, 20, 30]))
+print("Above mean:", count_above_mean([1, 2, 3, 4]))
+`,
+        hints: [
+          "Convert with `arr = np.asarray(values, dtype=float)` so the math is vectorized.",
+          "Guard the constant case with `if high == low: return np.zeros_like(arr)`.",
+          "A boolean mask `arr > arr.mean()` is True on the values you want. `.sum()` counts them.",
+        ],
+        tests: [
+        {
+          name: "min_max_scale maps the ends to 0 and 1",
+          testCode: `import numpy as np
+scaled = min_max_scale([10, 20, 30])
+assert isinstance(scaled, np.ndarray)
+assert np.allclose(scaled, [0.0, 0.5, 1.0])`,
+        },
+        {
+          name: "constant arrays become zeros and the mean count uses a mask",
+          testCode: `import numpy as np
+assert np.allclose(min_max_scale([4, 4, 4]), [0, 0, 0])
+assert count_above_mean([1, 2, 3, 4]) == 2`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'pandas-data-analysis',
@@ -754,7 +826,10 @@ print("Total revenue: $", round(float(df["revenue"].sum()), 2))`,
         ],
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'pandas-data-analysis-1',
+
       title: 'Build a Regional Sales Explorer',
       summary:
         'Load sales.csv into a Pandas DataFrame, compute row-level revenue, and summarize performance by region and top category.',
@@ -844,7 +919,94 @@ assert summary.loc[0, "region"] == "West" or summary.loc[0, "total_revenue"] >= 
 assert top_category(df) == "Hardware", f"Got {top_category(df)!r}"`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "pandas-data-analysis-2",
+        title: "Add Revenue and Pick the Best Region",
+        summary:
+          "Turn a list of sale rows into a DataFrame with a revenue column, then name the region with the highest revenue.",
+        requirements: [
+          "Write `with_revenue(rows)` returning a DataFrame with a `revenue` column equal to `units * price`.",
+          "Write `best_region(df)` returning the region whose `revenue` sum is the largest.",
+          "Keep the original row order in the DataFrame you return.",
+        ],
+        starterCode: `import pandas as pd
+
+
+def with_revenue(rows):
+    # Build a DataFrame and add a revenue column
+    pass
+
+
+def best_region(df):
+    # Return the region with the highest total revenue
+    pass
+
+
+sample = [
+    {"region": "East", "units": 2, "price": 10},
+    {"region": "West", "units": 1, "price": 50},
+]
+frame = with_revenue(sample)
+display(frame, "Revenue Rows")
+print("Best region:", best_region(frame))
+`,
+        solutionCode: `import pandas as pd
+
+
+def with_revenue(rows):
+    df = pd.DataFrame(rows)
+    df["revenue"] = df["units"] * df["price"]
+    return df
+
+
+def best_region(df):
+    totals = df.groupby("region")["revenue"].sum()
+    return str(totals.idxmax())
+
+
+sample = [
+    {"region": "East", "units": 2, "price": 10},
+    {"region": "West", "units": 1, "price": 50},
+]
+frame = with_revenue(sample)
+display(frame, "Revenue Rows")
+print("Best region:", best_region(frame))
+`,
+        hints: [
+          "`pd.DataFrame(rows)` builds the table. Assign `df[\"revenue\"] = df[\"units\"] * df[\"price\"]`.",
+          "`df.groupby(\"region\")[\"revenue\"].sum()` collapses each region to one total.",
+          "`totals.idxmax()` is the region name. Wrap it in `str(...)` before returning.",
+        ],
+        tests: [
+        {
+          name: "with_revenue adds units times price",
+          testCode: `rows = [
+    {"region": "East", "units": 2, "price": 10},
+    {"region": "West", "units": 1, "price": 50},
+    {"region": "East", "units": 1, "price": 5},
+]
+df = with_revenue(rows)
+assert list(df["revenue"]) == [20, 50, 5]`,
+        },
+        {
+          name: "best_region returns the region with the largest revenue sum",
+          testCode: `rows = [
+    {"region": "East", "units": 2, "price": 10},
+    {"region": "West", "units": 1, "price": 50},
+    {"region": "East", "units": 1, "price": 5},
+]
+assert best_region(with_revenue(rows)) == "West"
+north = [
+    {"region": "North", "units": 3, "price": 4},
+    {"region": "South", "units": 1, "price": 2},
+]
+assert best_region(with_revenue(north)) == "North"`,
+        }
+        ],
+      }
+    ],
   },
   {
     id: 'matplotlib-visualization',
@@ -1321,7 +1483,10 @@ plt.show()`,
         ],
       },
     ],
-    challenge: {
+    challenges: [
+      {
+        id: 'matplotlib-visualization-1',
+
       title: 'Build a Two-Panel Comparison Dashboard',
       summary:
         'Create a function that returns a Matplotlib Figure with two side-by-side subplots: a line trend chart and a category bar chart.',
@@ -1417,6 +1582,77 @@ assert ax2.get_title().strip() != "" and ax2.get_ylabel().strip() != ""
 plt.close(f)`,
         },
       ],
-    },
+    
+      },
+      {
+        id: "matplotlib-visualization-2",
+        title: "Draw a Category Bar Chart",
+        summary:
+          "Return a one-panel bar chart with a title and a y-axis label.",
+        requirements: [
+          "Write `build_bar_chart(labels, values)` returning a Matplotlib `Figure` with exactly one axes.",
+          "Draw a bar chart of `labels` vs `values` on that axes.",
+          "Set a non-empty title and a non-empty y-axis label.",
+        ],
+        starterCode: `import matplotlib.pyplot as plt
+
+
+def build_bar_chart(labels, values):
+    # Create one axes, draw bars, label it, and return the figure
+    pass
+
+
+labels = ["Hardware", "Software", "Services"]
+values = [48, 34, 18]
+fig = build_bar_chart(labels, values)
+if fig is not None:
+    plt.show()
+`,
+        solutionCode: `import matplotlib.pyplot as plt
+
+
+def build_bar_chart(labels, values):
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.bar(labels, values, color="#2563eb")
+    ax.set_title("Category Totals")
+    ax.set_ylabel("Count")
+    fig.tight_layout()
+    return fig
+
+
+labels = ["Hardware", "Software", "Services"]
+values = [48, 34, 18]
+fig = build_bar_chart(labels, values)
+if fig is not None:
+    plt.show()
+`,
+        hints: [
+          "Start with `fig, ax = plt.subplots(figsize=(6, 4))`.",
+          "`ax.bar(labels, values)` draws one bar per category.",
+          "Call `ax.set_title(...)` and `ax.set_ylabel(...)`, then `return fig`.",
+        ],
+        tests: [
+        {
+          name: "build_bar_chart returns a figure with one axes",
+          testCode: `from matplotlib.figure import Figure
+import matplotlib.pyplot as plt
+fig = build_bar_chart(["A", "B"], [3, 5])
+assert isinstance(fig, Figure)
+assert len(fig.axes) == 1
+plt.close(fig)`,
+        },
+        {
+          name: "the bar chart has patches, a title, and a y label",
+          testCode: `import matplotlib.pyplot as plt
+fig = build_bar_chart(["A", "B"], [3, 5])
+ax = fig.axes[0]
+assert len(ax.patches) >= 2, "Expected one bar per label"
+assert ax.get_title().strip() != ""
+assert ax.get_ylabel().strip() != ""
+plt.close(fig)`,
+        }
+        ],
+      }
+    ],
   },
 ];

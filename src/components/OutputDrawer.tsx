@@ -520,7 +520,8 @@ export function OutputDrawer({
                   Automated Challenge Verification
                 </p>
                 <p className="text-xs mt-1 max-w-sm leading-relaxed">
-                  Click <strong className="text-[var(--ink)]">Run Tests</strong> (or press{' '}
+                  These tests grade the challenge loaded in the editor. Click{' '}
+                  <strong className="text-[var(--ink)]">Run Tests</strong> (or press{' '}
                   <kbd
                     className="px-1.5 py-0.5 bg-[var(--bg-subtle)] border border-[var(--border)] text-[var(--ink)] font-mono"
                     style={{ borderRadius: 'var(--radius-sm)' }}

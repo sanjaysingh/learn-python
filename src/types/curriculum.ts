@@ -35,6 +35,7 @@ export interface WebSampleRequest {
 }
 
 export interface LessonChallenge {
+  id: string;
   title: string;
   summary: string;
   requirements: string[];
@@ -63,7 +64,7 @@ export interface Lesson {
   /** Optional packages required (for display badge; Pyodide also auto-detects imports) */
   packages?: string[];
   sections: LessonSection[];
-  challenge: LessonChallenge;
+  challenges: LessonChallenge[];
 }
 
 export interface Track {
