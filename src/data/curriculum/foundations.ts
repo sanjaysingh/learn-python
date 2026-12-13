@@ -410,7 +410,7 @@ assert "User: Sam Rivera" in __stdout__, "Print the badge"`,
         },
         example: {
           title: 'Print a Few Comparisons',
-          description: 'Each print shows True or False. Change age and Try It again.',
+          description: 'Each print shows True or False. Change age in the editor, then click Run.',
           code: `age = 15
 print("Under 12?", age < 12)
 print("Teen or older?", age >= 13)
@@ -439,7 +439,7 @@ print(age, "->", label)`,
         examples: [
           {
             title: 'Several Branches with elif',
-            description: 'Change aqi to 30, 78, 120, or 180 and Try It again to land in a different branch.',
+            description: 'Change aqi to 30, 78, 120, or 180 in the editor, then click Run to land in a different branch.',
             code: `aqi = 78
 
 if aqi < 0:
@@ -1074,7 +1074,7 @@ for score in scores:
         callout: {
           kind: 'tip',
           title: 'See Memory Object IDs in Step Trace',
-          body: 'Click "Load" and then "Step Trace" on the example below. Compare the `#ID` badges on `original`, `alias`, and `cloned` — you will see `original` and `alias` share the same object!',
+          body: 'Click "Try It" and then "Step Trace" on the example below. Compare the `#ID` badges on `original`, `alias`, and `cloned` — you will see `original` and `alias` share the same object!',
         },
         example: {
           title: 'Aliasing vs. Copying',
