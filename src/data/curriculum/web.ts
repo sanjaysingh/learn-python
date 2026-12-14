@@ -97,7 +97,7 @@ def health():
 
 @app.get("/greet/<name>")
 def greet(request, name):
-    # Check request.query.get("excited") == "true"
+    # Honor the excited query parameter
     pass
 
 

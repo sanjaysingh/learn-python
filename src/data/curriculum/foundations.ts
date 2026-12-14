@@ -87,18 +87,18 @@ print("18 C in Fahrenheit:", fahrenheit)`,
       summary:
         'Use variables, arithmetic, and `print()` to compute travel time and convert a Celsius temperature into Fahrenheit.',
       requirements: [
-        'Keep `distance_km = 150` and `speed_kmh = 60`, then compute `travel_hours` (`distance_km / speed_kmh`).',
-        'Keep `celsius = 22.5`, then compute `fahrenheit` using `celsius * 9 / 5 + 32` rounded to 2 decimal places with `round(..., 2)`.',
+        'Keep `distance_km = 150` and `speed_kmh = 60`, and store the trip time in `travel_hours`.',
+        'Keep `celsius = 22.5`, and store the Fahrenheit temperature in `fahrenheit`, rounded to 2 decimal places.',
         'Use `print()` to display both `travel_hours` and `fahrenheit` in the Console.',
       ],
       starterCode: `# Part 1: Trip duration
 distance_km = 150
 speed_kmh = 60
-travel_hours = 0  # Replace 0 with the calculation
+travel_hours = 0
 
 # Part 2: Celsius to Fahrenheit
 celsius = 22.5
-fahrenheit = 0  # Replace 0 with round(celsius * 9 / 5 + 32, 2)
+fahrenheit = 0
 
 # Part 3: Print both results
 print("Travel hours:", travel_hours)
@@ -148,16 +148,16 @@ assert "72.5" in __stdout__, "Print fahrenheit (72.5) to the Console"`,
           "Multiply a price by a quantity, add sales tax, and print the subtotal, tax, and total.",
         requirements: [
           "Keep `item_price = 3.50`, `quantity = 4`, and `tax_rate = 0.08`.",
-          "Compute `subtotal = item_price * quantity`, then `tax = round(subtotal * tax_rate, 2)`.",
-          "Compute `total = round(subtotal + tax, 2)` and print subtotal, tax, and total.",
+          "Store the line cost in `subtotal`, the sales tax in `tax`, and the amount due in `total`. Round money to 2 decimal places.",
+          "Print subtotal, tax, and total.",
         ],
         starterCode: `item_price = 3.50
 quantity = 4
 tax_rate = 0.08
 
-subtotal = 0  # Replace 0 with item_price * quantity
-tax = 0       # Replace 0 with round(subtotal * tax_rate, 2)
-total = 0     # Replace 0 with round(subtotal + tax, 2)
+subtotal = 0
+tax = 0
+total = 0
 
 print("Subtotal:", subtotal)
 print("Tax:", tax)
@@ -349,8 +349,8 @@ assert env.get("report") == "Sam: 18/20 (90.0%)", f"Got {env.get('report')!r}"`,
         ],
         starterCode: `raw_name = "  sam rivera  "
 
-name = raw_name  # Replace with strip() and title()
-badge = ""       # Build an f-string: f"User: {name}"
+name = raw_name
+badge = ""
 
 print(badge)
 `,
@@ -500,7 +500,7 @@ is_member = input().strip().lower() == "yes"
 # 1. Choose base price using if / elif / else
 price = 0.0
 
-# 2. Apply matinee discount (-2.5) and member discount (* 0.85)
+# 2. Apply the matinee discount, then the member discount.
 
 final_price = round(price, 2)
 print(f"Ticket price: \${final_price:.2f}")
@@ -572,7 +572,6 @@ assert _run_with_inputs(["12", "yes", "yes"])["final_price"] == round((14.0 - 2.
 is_fragile = True
 
 fee = 0
-# Choose 25, 12, or 6 from the weight, then add 4 when is_fragile is True.
 
 print("Fee:", fee)
 `,
@@ -762,12 +761,10 @@ print("Years to double at 7%:", years_to_double)
           "Use a for loop to add the squares of the numbers 1 through 5.",
         requirements: [
           "Start `total` at `0`.",
-          "Loop `for n in range(1, 6)` and add `n * n` to `total` on each pass.",
-          "Print the total. It should be `55`.",
+          "Use a `for` loop over the numbers 1 through 5 and add each number's square to `total`.",
+          "Print the total.",
         ],
         starterCode: `total = 0
-
-# Add n * n for each n in range(1, 6)
 
 print("Sum of squares:", total)
 `,

@@ -145,7 +145,7 @@ assert lines == ["Dining: $4.00", "Transit: $10.50"], f"Got {lines}"`,
 
 
 def name_lengths(names):
-    # Return {name: len(name)} for each name
+    # Return a dictionary mapping each name to its length
     pass
 
 
@@ -634,7 +634,6 @@ class Timer:
     seconds: int
 
     def add(self, extra):
-        # Reject extra < 0, otherwise add it and return self.seconds
         pass
 
 
@@ -840,12 +839,10 @@ assert total_size({}) == 0`,
           "Both functions need a base case so the recursion stops.",
         ],
         starterCode: `def factorial(n):
-    # Base case: n <= 1 returns 1
     pass
 
 
 def sum_nested(node):
-    # An int returns itself. A list sums its children.
     pass
 
 
