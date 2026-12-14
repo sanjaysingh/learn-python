@@ -9,7 +9,6 @@ export const APPLIED_LESSONS: Lesson[] = [
     subtitle: 'Transform data concisely with comprehensions and process real CSV files.',
     projectTitle: 'CSV Expense Report Parser',
     estimatedMinutes: 25,
-    tags: ['comprehensions', 'csv', 'with open()', 'files'],
     featuredTab: 'console',
     files: {
       'expenses.csv': `date,category,description,amount
@@ -191,7 +190,6 @@ assert passing([10, 20], 60) == []`,
     subtitle: 'Catch specific failures gracefully, raise custom errors, and validate real input.',
     projectTitle: 'Resilient User Registration Validator',
     estimatedMinutes: 20,
-    tags: ['try/except', 'raise', 'custom exceptions', 'validation'],
     featuredTab: 'console',
     sections: [
       {
@@ -426,7 +424,6 @@ assert raised_range, "Expected BadAge for an age above 120"`,
     subtitle: 'Model real-world entities cleanly using classes, methods, properties, and @dataclass.',
     projectTitle: 'Inventory & Shopping Cart Engine',
     estimatedMinutes: 25,
-    tags: ['class', '@dataclass', 'methods', 'encapsulation'],
     featuredTab: 'console',
     sections: [
       {
@@ -696,7 +693,6 @@ assert timer.seconds == 3`,
     subtitle: 'Solve hierarchical problems recursively and search sorted data in logarithmic time.',
     projectTitle: 'Binary Search & Nested Directory Explorer',
     estimatedMinutes: 25,
-    tags: ['recursion', 'binary search', 'complexity', 'trees'],
     featuredTab: 'visualizer',
     sections: [
       {
@@ -902,7 +898,6 @@ assert sum_nested([1, [2, 3], 4]) == 10`,
     subtitle: 'Write expressive, memory-efficient Python using yield, @decorators, type hints, and match/case.',
     projectTitle: 'Streaming Server Log Pipeline',
     estimatedMinutes: 30,
-    tags: ['generators', 'decorators', 'match/case', 'type hints'],
     featuredTab: 'console',
     sections: [
       {

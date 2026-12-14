@@ -9,7 +9,6 @@ export const FOUNDATIONS_LESSONS: Lesson[] = [
     subtitle: 'Display output, store values in variables, and do arithmetic with Python.',
     projectTitle: 'Trip & Temperature Calculator',
     estimatedMinutes: 20,
-    tags: ['print()', 'variables', 'int', 'float', 'math'],
     featuredTab: 'console',
     sections: [
       {
@@ -204,7 +203,6 @@ assert total == 15.12, f"Expected total 15.12, got {total}"`,
     subtitle: 'Clean up text, format crisp messages with f-strings, and read live input.',
     projectTitle: 'Interactive Score Report',
     estimatedMinutes: 20,
-    tags: ['str', 'f-strings', 'input()', 'int()', 'float()'],
     featuredTab: 'console',
     sections: [
       {
@@ -390,7 +388,6 @@ assert "User: Sam Rivera" in __stdout__, "Print the badge"`,
     subtitle: 'Make programs choose different paths using comparisons, boolean logic, and indentation.',
     projectTitle: 'Smart Cinema Ticket Pricer',
     estimatedMinutes: 25,
-    tags: ['bool', 'if/elif/else', 'comparisons', 'indentation'],
     featuredTab: 'console',
     sections: [
       {
@@ -620,7 +617,6 @@ print("Fee:", fee)
     subtitle: 'Automate repetition with range(), accumulators, and while loops — and watch every step live.',
     projectTitle: 'Compound Interest Growth Simulator',
     estimatedMinutes: 25,
-    tags: ['for', 'while', 'range()', 'accumulators', 'break'],
     featuredTab: 'visualizer',
     sections: [
       {
@@ -808,7 +804,6 @@ print("Sum of squares:", total)
     subtitle: 'Package logic into reusable functions with parameters, return values, and local scope.',
     projectTitle: 'Reusable Utility Toolkit',
     estimatedMinutes: 20,
-    tags: ['def', 'return', 'parameters', 'default args', 'scope'],
     featuredTab: 'visualizer',
     sections: [
       {
@@ -1037,7 +1032,6 @@ assert average(1, 2) == 1.5`,
     subtitle: 'Store ordered collections, loop over items with enumerate(), and see how Python shares lists in memory.',
     projectTitle: 'Growth Schedule & Score Filter',
     estimatedMinutes: 25,
-    tags: ['list', 'tuple', 'indexing', 'enumerate()', 'aliasing'],
     featuredTab: 'visualizer',
     sections: [
       {
@@ -1237,7 +1231,6 @@ assert original == [1, 2], "The caller list must stay unchanged"`,
     subtitle: 'Look up values instantly by key, count frequencies, deduplicate with sets, and rank records.',
     projectTitle: 'Word Frequency & Leaderboard Engine',
     estimatedMinutes: 25,
-    tags: ['dict', 'set', '.get()', '.items()', 'sorted()'],
     featuredTab: 'visualizer',
     sections: [
       {
