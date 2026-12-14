@@ -54,7 +54,6 @@ export interface Lesson {
   subtitle: string;
   projectTitle: string;
   estimatedMinutes: number;
-  tags: string[];
   /** Recommend opening a specific output tab by default (e.g. 'visualizer', 'web', 'plots') */
   featuredTab?: 'console' | 'visualizer' | 'web' | 'plots' | 'tests';
   /** Optional virtual files pre-loaded into Pyodide MEMFS before each run */

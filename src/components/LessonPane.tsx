@@ -137,18 +137,6 @@ export function LessonPane({
           {lesson.subtitle}
         </p>
 
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          {lesson.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2 py-0.5 text-[11px] font-mono bg-[var(--bg-subtle)] text-[var(--ink-muted)] border border-[var(--border)]"
-              style={{ borderRadius: 'var(--radius-sm)' }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
         {datasetNames.length > 0 && (
           <div className="pt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)]">

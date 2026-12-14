@@ -18,7 +18,6 @@ export const DATA_LESSONS: Lesson[] = [
       'Replace slow Python loops with vectorized arrays, boolean masks, broadcasting, matrix models, and stochastic simulations on real global datasets.',
     projectTitle: 'Vectorized Signal & Monte Carlo Estimator',
     estimatedMinutes: 45,
-    tags: ['numpy', 'ndarray', 'vectorization', 'broadcasting', 'linear-algebra', 'simulation'],
     packages: ['numpy'],
     featuredTab: 'console',
     files: {
@@ -519,7 +518,6 @@ assert count_above_mean([1, 2, 3, 4]) == 2`,
       'Load real demographic, climate, energy, and sales CSVs into DataFrames to filter, clean, reshape, merge, and aggregate insights.',
     projectTitle: 'Regional Sales Dataset Explorer',
     estimatedMinutes: 50,
-    tags: ['pandas', 'DataFrame', 'groupby', 'pivot_table', 'merge', 'cleaning'],
     packages: ['pandas', 'numpy'],
     featuredTab: 'plots',
     files: {
@@ -1017,7 +1015,6 @@ assert best_region(with_revenue(north)) == "North"`,
       'Turn real global population, birth rate, climate, and energy datasets into publication-ready charts, bubble plots, heatmaps, and multi-panel dashboards.',
     projectTitle: 'Multi-Chart Trend & Comparison Dashboard',
     estimatedMinutes: 55,
-    tags: ['matplotlib', 'charts', 'subplots', 'heatmaps', 'bubble-plot', 'dashboards'],
     packages: ['numpy', 'pandas', 'matplotlib'],
     featuredTab: 'plots',
     files: {

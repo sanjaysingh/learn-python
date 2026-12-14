@@ -9,7 +9,6 @@ export const WEB_LESSONS: Lesson[] = [
     subtitle: 'Map URL paths, query parameters, and HTTP verbs to Python handler functions.',
     projectTitle: 'JSON Greeting & Unit API Service',
     estimatedMinutes: 25,
-    tags: ['HTTP', 'JSON', 'routing', 'decorators', 'miniweb'],
     featuredTab: 'web',
     webRequests: [
       { label: 'GET /health', method: 'GET', path: '/health' },
@@ -255,7 +254,6 @@ assert bad.status == 400`,
     subtitle: 'Persist data with SQLite and implement full CRUD REST endpoints with parameterized SQL.',
     projectTitle: 'Task Manager CRUD API (SQLite)',
     estimatedMinutes: 30,
-    tags: ['REST', 'POST/DELETE', 'sqlite3', 'CRUD'],
     packages: ['sqlite3'],
     featuredTab: 'web',
     webRequests: [
@@ -619,7 +617,6 @@ assert list_notes(conn) == []`,
     subtitle: 'Render safe server-generated HTML pages, prevent XSS, and process form submissions.',
     projectTitle: 'Server-Rendered Notes Board',
     estimatedMinutes: 25,
-    tags: ['HTML', 'XSS escaping', 'forms', 'templates'],
     featuredTab: 'web',
     webRequests: [
       { label: 'GET / (Preview Page)', method: 'GET', path: '/' },
