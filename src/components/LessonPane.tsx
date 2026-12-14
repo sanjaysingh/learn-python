@@ -15,7 +15,7 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { getAdjacentLessons, getTrackById } from '../data/curriculum';
+import { formatLessonNumber, getAdjacentLessons, getTrackById } from '../data/curriculum';
 import { useAppStore } from '../store/useAppStore';
 import type { CodeExample, Lesson, LessonChallenge, Track } from '../types/curriculum';
 
@@ -91,28 +91,10 @@ export function LessonPane({
     setConfirmId(null);
   }, [lesson.id]);
 
-  const indexedExamples = useMemo(() => {
-    const list: Array<{ index: number; sectionIdx: number; example: CodeExample }> = [];
-    let counter = 0;
-    lesson.sections.forEach((section, sIdx) => {
-      const items = [
-        ...(section.example ? [section.example] : []),
-        ...(section.examples ?? []),
-      ];
-      items.forEach((ex) => {
-        counter += 1;
-        list.push({ index: counter, sectionIdx: sIdx, example: ex });
-      });
-    });
-    return list;
-  }, [lesson.sections]);
-
   const datasetNames = useMemo(
     () => (lesson.files ? Object.keys(lesson.files) : []),
     [lesson.files],
   );
-
-  let runningExampleCounter = 0;
 
   return (
     <div className="h-full overflow-y-auto px-6 sm:px-7 py-6 space-y-7 bg-[var(--surface)]">
@@ -147,7 +129,7 @@ export function LessonPane({
 
         <h1 className="font-display text-2xl sm:text-[1.75rem] font-medium tracking-tight leading-snug text-[var(--ink)]">
           <span className="font-mono text-sm text-[var(--ink-muted)] mr-2.5 font-normal">
-            {String(lesson.number).padStart(2, '0')}
+            {formatLessonNumber(lesson)}
           </span>
           {lesson.title}
         </h1>
@@ -261,25 +243,16 @@ export function LessonPane({
                 </div>
               )}
 
-              {sectionExamples.map((example, exIdx) => {
-                runningExampleCounter += 1;
-                const exNum = runningExampleCounter;
-                return (
+              {sectionExamples.map((example, exIdx) => (
                   <div
                     key={exIdx}
-                    data-anchor={`example-${exNum}`}
                     className="border border-[var(--border)] overflow-hidden bg-[var(--bg)]"
                     style={{ borderRadius: 'var(--radius-md)' }}
                   >
                     <div className="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                          {indexedExamples.length >= 4 && (
-                            <span className="font-mono text-[10px] text-[var(--accent)]">
-                              #{exNum}
-                            </span>
-                          )}
-                          <span>{example.title}</span>
+                        <div className="text-xs font-semibold text-[var(--ink)]">
+                          {example.title}
                         </div>
                         <div className="text-[11px] text-[var(--ink-muted)] mt-0.5">
                           {example.description}
@@ -311,8 +284,7 @@ export function LessonPane({
                       {example.code}
                     </pre>
                   </div>
-                );
-              })}
+              ))}
             </section>
           );
         })}
@@ -523,7 +495,7 @@ export function LessonPane({
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
             <span className="truncate max-w-[150px]">
-              {prev.number}. {prev.title}
+              {formatLessonNumber(prev)} {prev.title}
             </span>
           </Link>
         ) : (
@@ -548,7 +520,7 @@ export function LessonPane({
             }}
           >
             <span className="truncate max-w-[170px]">
-              Next: {next.number}. {next.title}
+              Next: {formatLessonNumber(next)} {next.title}
             </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>

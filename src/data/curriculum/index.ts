@@ -67,6 +67,13 @@ export function getLessonsByTrack(trackId: TrackId): Lesson[] {
   return LESSONS.filter((lesson) => lesson.trackId === trackId);
 }
 
+/** Track-relative label, e.g. the third lesson in track 2 is "2.3". */
+export function formatLessonNumber(lesson: Lesson): string {
+  const track = getTrackById(lesson.trackId);
+  const index = getLessonsByTrack(lesson.trackId).findIndex((item) => item.id === lesson.id);
+  return `${track.order}.${index + 1}`;
+}
+
 export function getAdjacentLessons(lessonId: string): {
   prev: Lesson | undefined;
   next: Lesson | undefined;

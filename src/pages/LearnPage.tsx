@@ -17,7 +17,7 @@ import { CodeEditor, WordWrapToggle } from '../components/CodeEditor';
 import { LessonPane } from '../components/LessonPane';
 import { OutputDrawer, type OutputTab } from '../components/OutputDrawer';
 import { SplitPane } from '../components/SplitPane';
-import { getLessonById, getLessonsByTrack, LESSONS, TRACKS } from '../data/curriculum';
+import { formatLessonNumber, getLessonById, getLessonsByTrack, LESSONS, TRACKS } from '../data/curriculum';
 import { pythonEngine } from '../runtime/pythonEngine';
 import { useAppStore } from '../store/useAppStore';
 import type {
@@ -451,7 +451,7 @@ export function LearnPage() {
         >
           <List className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
           <span className="font-mono text-[11px] text-[var(--ink-muted)]">
-            {String(lesson.number).padStart(2, '0')}/{LESSONS.length}
+            {formatLessonNumber(lesson)}
           </span>
           <span className="truncate text-[var(--ink)]">{lesson.title}</span>
         </button>
@@ -573,14 +573,14 @@ export function LearnPage() {
                           }`}
                           style={{ borderRadius: 'var(--radius-sm)' }}
                         >
-                          <span className="w-4 text-center font-mono text-[11px] shrink-0">
+                          <span className="w-8 text-center font-mono text-[11px] shrink-0">
                             {done ? (
                               <Check
                                 className="w-3.5 h-3.5 text-[var(--run)] inline"
                                 strokeWidth={2.5}
                               />
                             ) : (
-                              String(item.number).padStart(2, '0')
+                              formatLessonNumber(item)
                             )}
                           </span>
                           <span className="truncate">{item.title}</span>
