@@ -8,7 +8,7 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react';
-import { getLessonsByTrack, LESSONS, TRACKS } from '../data/curriculum';
+import { formatLessonNumber, getLessonsByTrack, LESSONS, TRACKS } from '../data/curriculum';
 import { useAppStore } from '../store/useAppStore';
 import type { Track } from '../types/curriculum';
 
@@ -41,10 +41,6 @@ const CAPABILITIES = [
     desc: 'Run vectorized math, explore formatted DataFrames, and render Matplotlib figures natively.',
   },
 ];
-
-function pad2(n: number): string {
-  return String(n).padStart(2, '0');
-}
 
 export function DashboardPage() {
   const completedLessons = useAppStore((s) => s.completedLessons);
@@ -141,8 +137,8 @@ export function DashboardPage() {
               >
                 <span>
                   {completedLessons.length > 0 || lastLessonId
-                    ? `Continue: ${nextLesson.number}. ${nextLesson.title}`
-                    : 'Start Lesson 01'}
+                    ? `Continue: ${formatLessonNumber(nextLesson)} ${nextLesson.title}`
+                    : 'Start Lesson 1.1'}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
@@ -323,7 +319,7 @@ export function DashboardPage() {
                         >
                           <div className="flex items-start gap-3.5 min-w-0">
                             <span
-                              className="w-6 h-6 text-[11px] font-mono font-medium flex items-center justify-center shrink-0 mt-0.5 border"
+                              className="min-w-9 h-6 px-1 text-[11px] font-mono font-medium flex items-center justify-center shrink-0 mt-0.5 border"
                               style={{
                                 borderRadius: 'var(--radius-sm)',
                                 backgroundColor: done
@@ -338,7 +334,7 @@ export function DashboardPage() {
                               {done ? (
                                 <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                               ) : (
-                                pad2(lesson.number)
+                                formatLessonNumber(lesson)
                               )}
                             </span>
                             <div className="min-w-0">

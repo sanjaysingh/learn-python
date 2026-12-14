@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatLessonNumber,
   getAdjacentLessons,
   getLessonById,
   getLessonsByTrack,
@@ -91,6 +92,14 @@ describe('Curriculum Integrity', () => {
         expect(ex.code.trim().length).toBeGreaterThan(10);
       }
     }
+  });
+
+  it('numbers lessons within each track', () => {
+    expect(formatLessonNumber(getLessonsByTrack('foundations')[0])).toBe('1.1');
+    expect(formatLessonNumber(getLessonsByTrack('foundations')[6])).toBe('1.7');
+    expect(formatLessonNumber(getLessonsByTrack('applied')[0])).toBe('2.1');
+    expect(formatLessonNumber(getLessonsByTrack('web')[2])).toBe('3.3');
+    expect(formatLessonNumber(getLessonsByTrack('data')[2])).toBe('4.3');
   });
 
   it('supports lesson lookup and prev/next navigation', () => {

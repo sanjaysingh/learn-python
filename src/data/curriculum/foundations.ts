@@ -814,7 +814,7 @@ print("Sum of squares:", total)
       {
         heading: 'Why Functions? Packaging Code with def',
         paragraphs: [
-          'In Lessons 1–4, every time we wanted to run a formula on a new value, we had to re-run the whole script. A **function** lets you name a reusable recipe once with `def`, give it inputs called **parameters**, and hand back a result with `return`.',
+          'In lessons 1.1–1.4, every time we wanted to run a formula on a new value, we had to re-run the whole script. A **function** lets you name a reusable recipe once with `def`, give it inputs called **parameters**, and hand back a result with `return`.',
           'Notice the key difference between `print()` and `return`: `print()` shows text to a human on the screen, whereas `return` sends a value back to your program so another line of code can store or test it. Try the one-line `double` example first. The next example calls one function from another — use **Step Trace** there to watch the call stack.',
         ],
         bullets: [
@@ -884,7 +884,7 @@ print(add_tax(25))`,
 
       title: 'Build a Reusable Utility Toolkit',
       summary:
-        'Turn the formulas and loops you mastered in Lessons 1–4 into clean, reusable Python functions.',
+        'Turn the formulas and loops you mastered in lessons 1.1–1.4 into clean, reusable Python functions.',
       requirements: [
         'Write `celsius_to_fahrenheit(c)` returning `round(c * 9 / 5 + 32, 2)`.',
         'Write `ticket_price(age, is_matinee=False, is_member=False)` using the cinema rules (under 12 -> `8.0`, 12–64 -> `14.0`, 65+ -> `10.0`; `-2.5` if `is_matinee`; `* 0.85` if `is_member`), returning `round(price, 2)`.',
