@@ -379,7 +379,6 @@ def z_normalize(values) -> np.ndarray:
 
 
 def estimate_pi(samples: int = 50_000, seed: int = 42) -> float:
-    # Sample x, y uniformly in [0, 1) with default_rng(seed) and return 4 * fraction inside unit circle
     pass
 
 
@@ -840,7 +839,7 @@ print("Total revenue: $", round(float(df["revenue"].sum()), 2))`,
 
 
 def load_sales(filename: str = "sales.csv") -> pd.DataFrame:
-    # Read CSV and add a "revenue" column = units * unit_price
+    # Read the CSV and add a revenue column
     pass
 
 
@@ -1502,8 +1501,6 @@ def build_dashboard(
     categories: list[str],
     shares: list[float],
 ):
-    # Create fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
-    # Plot line trend on ax1 and bar chart on ax2, add titles/labels, and return fig
     pass
 
 
